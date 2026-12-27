@@ -42,6 +42,63 @@ class Package(unittest.TestCase):
    plan=read(SKILL/'examples/first.json');plan.update(look=card,method=cli.LOOKS[k]['methods'][0])
    self.assertEqual(cli.validate(plan)['look'],k)
   cli.validate(read(SKILL/'examples/town/story.json'))
+ def test_install_menu(self):
+  import io,contextlib
+  out=io.StringIO()
+  with contextlib.redirect_stdout(out):cli.welcome()
+  items=cli.menu_rows()
+  self.assertEqual(list(items),list(sources.CARDS))
+  self.assertIn('choose.html',out.getvalue())
+  self.assertIn('ใช้ภาพ M2 เล่าแบบ M1',out.getvalue())
+  for code,item in items.items():
+   self.assertIn('| '+code+' | '+item['name']+' | '+item['how'],out.getvalue())
+   for pic in item['pics']:self.assertTrue((cli.ASSETS/'gallery'/(pic+'.jpg')).is_file())
+ def test_all_pairings(self):
+  visual=['motion','town','cartoon','paper','ghost','shadow']
+  styles=['S','T','R4','R6','G','R1']
+  def matrix():
+   for i,v in enumerate(sources.CARDS):
+    for j,w in enumerate(sources.CARDS):
+     for series in (False,True):
+      sel=sources.route(v,story_style=w,series=series)
+      self.assertEqual((sel['engine'],sel['story_engine']),(visual[i],visual[j]))
+      self.assertEqual(sel['method'],'GS' if j==4 and series else styles[j])
+      for group,root in [('story_instructions','story_root'),('visual_instructions','root')]:
+       self.assertTrue(sel[group])
+       for path in sel[group]:
+        self.assertIn(Path(sel[root]),Path(path).parents)
+        if NATIVE:self.assertTrue(Path(path).is_file())
+      self.assertEqual(sel['story_revision'],sources.SOURCES[visual[j]]['commit'])
+      self.assertEqual(sel['revision'],sources.SOURCES[visual[i]]['commit'])
+      if i!=j:
+       unused=set(sources.SOURCES[visual[i]]['story'])-{'SKILL.md','skill/SKILL.md'}
+       self.assertFalse({str(Path(sel['root'])/p) for p in unused}&set(sel['instructions']))
+  if NATIVE:matrix()
+  else:
+   with patch.object(sources,'source',side_effect=lambda k:Path(k)):matrix()
+ def test_change_picture_or_story_alone(self):
+  with tempfile.TemporaryDirectory() as d,patch.object(sources,'source',side_effect=lambda k:Path(k)),patch.object(sources,'show_guides'):
+   folder=Path(d)
+   def choose(look=None,**kw):return sources.select_project(folder,look,show='story',**kw)
+   with self.assertRaises(ValueError):choose('M2',keep_story=True)
+   start=choose('M1',topic='ผีโรงพยาบาล',direction='ขอจบซึ้ง')
+   mixed=choose('06',keep_story=True)
+   self.assertEqual((mixed['mode'],mixed['story_style'],mixed['method']),('cctv','M1','S'))
+   self.assertEqual(mixed['story_context'],start['story_context'])
+   self.assertEqual(choose(),mixed)
+   newer=choose(story_style='m5',series=True)
+   self.assertEqual((newer['mode'],newer['method']),('cctv','GS'))
+   story=folder/'story.json'
+   sample=read(SKILL/'examples/first.json')
+   sample.pop('look')
+   story.write_text(json.dumps(sample),encoding='utf8')
+   resolved=cli.validate(sources.load_project(story))
+   self.assertEqual(sources.checked_story(folder,resolved)['story_engine'],'ghost')
+   story.write_text(json.dumps(dict(sample,story_style='M1')),encoding='utf8')
+   with self.assertRaises(ValueError):sources.load_project(story)
+   self.assertEqual(choose('M3')['story_style'],'M3')
+   self.assertEqual(choose('03',story_style='M2')['mode'],'personkit')
+   with self.assertRaises(ValueError):choose('M1',story_style='M7')
  def test_native_story_choices(self):
   expected={'M1':('motion','S'),'M2':('town','T'),'M3':('cartoon','R4'),
             'M4':('paper','R6'),'M5':('ghost','G'),'M6':('shadow','R1')}

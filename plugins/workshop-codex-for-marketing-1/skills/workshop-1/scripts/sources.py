@@ -43,6 +43,8 @@ def source(key,install=False):
    work.rename(folder)
  if git(folder,'rev-parse','HEAD')!=rev:raise ValueError('Changed module revision: '+str(folder))
  return verify(key,folder)
+def visual_card(look):
+ return next(card for card,base in CARDS.items() if LOOKS[base]['engine']==LOOKS[look]['engine'])
 def resolve_story(data):
  """Normalize old project IDs and bind the narrative before writing or speaking."""
  look=data.get('look')
@@ -50,39 +52,50 @@ def resolve_story(data):
  look=look.strip().upper()
  look=CARDS.get(look,look)
  if look not in LOOKS:raise ValueError('เลือกภาพ M1–M6 หรือรหัสเดิม 01–10')
- methods=LOOKS[look]['methods']
+ style=data.get('story_style',visual_card(look))
+ if not isinstance(style,str) or style.strip().upper() not in CARDS:
+  raise ValueError('เลือกวิธีเล่าเรื่อง M1–M6')
+ style=style.strip().upper()
+ methods=LOOKS[CARDS[style]]['methods']
  series=data.get('series',data.get('method')=='GS')
  if type(series) is not bool:raise ValueError('series must be a boolean')
  method='GS' if series and 'GS' in methods else methods[0]
  if 'method' in data and data['method']!=method:
-  raise ValueError('วิธีเล่าเดิมไม่ตรงกับภาพหรือจำนวนตอน ให้ลบช่อง method แล้วใช้วิธีของภาพที่เลือก')
+  raise ValueError('รหัส method ไม่ตรงกับชุดเขียนเรื่องหรือจำนวนตอน ให้ตรวจ story_style และละ method เพื่อใช้วิธีของชุดนั้น')
  if 'brief' in data and (not isinstance(data['brief'],str) or not data['brief'].strip()):
   raise ValueError('brief must be nonempty text')
- return dict(data,look=look,method=method,series=series)
-def route(look,*,series=False):
- choice=resolve_story(dict(look=look,series=series))
- look=choice['look']
- row=LOOKS[look];key=row['engine'];spec=SOURCES[key]
- folder=source(key)
- guides=spec['story']
- if series:guides=spec.get('series_story',guides)
- paths=list(dict.fromkeys([*guides,*spec['read']]))
- return dict(**choice,engine=key,revision=spec['commit'],root=str(folder),
-             story_guides={f:spec['checks'][f] for f in guides},
-             story_name=STORIES[choice['method']]['name'],
-             story_instructions=[str(folder/f) for f in guides],
-             instructions=[str(folder/f) for f in paths],mode=row['mode'],entry=row['entry'])
+ return dict(data,look=look,story_style=style,method=method,series=series)
+def route(look,*,series=False,story_style=None):
+ data=dict(look=look,series=series)
+ if story_style is not None:data['story_style']=story_style
+ choice=resolve_story(data)
+ row=LOOKS[choice['look']];key=row['engine'];spec=SOURCES[key]
+ writer=LOOKS[CARDS[choice['story_style']]]['engine'];writing=SOURCES[writer]
+ story_folder=source(writer)
+ folder=story_folder if writer==key else source(key)
+ guides=writing.get('series_story',writing['story']) if series else writing['story']
+ story_files=[str(story_folder/f) for f in guides]
+ # Some entry guides cover both writing and production. In a mixed pairing,
+ # keep the shared entry guide but omit the visual kit's dedicated writing guides.
+ files=[str(folder/f) for f in spec['read']
+        if writer==key or f not in spec['story'] or f in ('SKILL.md','skill/SKILL.md')]
+ return dict(**choice,visual_style=visual_card(choice['look']),engine=key,revision=spec['commit'],root=str(folder),
+             story_engine=writer,story_revision=writing['commit'],story_root=str(story_folder),
+             story_guides={f:writing['checks'][f] for f in guides},
+             story_name=STORIES[choice['method']]['name'],story_instructions=story_files,
+             visual_instructions=files,instructions=list(dict.fromkeys(story_files+files)),
+             mode=row['mode'],entry=row['entry'])
 def project_route(data):
  choice=resolve_story(data)
- return route(choice['look'],series=choice['series'])
+ return route(choice['look'],series=choice['series'],story_style=choice['story_style'])
 SELECTION='workshop-selection.json'
-KEYS=('look','method','series','engine','revision')
+KEYS=('look','method','series','engine','revision','story_style','story_engine','story_revision')
 def story_context(topic=None,direction=None):
  for value in (topic,direction):
   if value is not None and (not isinstance(value,str) or not value.strip()):
    raise ValueError('ระบุข้อความหัวข้อหรือรายละเอียดที่ผู้เรียนต้องการ')
  return dict(mode='guided' if direction else 'native',topic=topic,direction=direction)
-def select_project(folder,look=None,series=None,*,show=None,topic=None,direction=None,reset=False):
+def select_project(folder,look=None,series=None,*,show=None,topic=None,direction=None,reset=False,story_style=None,keep_story=False):
  """Remember the choice in this episode only, before there is a script."""
  saved=folder/SELECTION
  prior={}
@@ -91,7 +104,10 @@ def select_project(folder,look=None,series=None,*,show=None,topic=None,direction
   old=read(folder/'story.json')
   if 'look' in old:prior=resolve_story(old)
   elif 'series' in old:prior['series']=old['series']
- selected=route(look or prior.get('look'),series=prior.get('series',False) if series is None else series)
+ if keep_story and (not prior.get('story_style') or story_style is not None):
+  raise ValueError('ต้องเลือกวิธีเล่าก่อน หรือระบุ --story-style M1 ถึง M6')
+ if story_style is None and (not look or keep_story):story_style=prior.get('story_style')
+ selected=route(look or prior.get('look') or story_style,series=prior.get('series',False) if series is None else series,story_style=story_style)
  if ROOT==folder or ROOT in folder.parents:raise ValueError('Use a separate project folder')
  folder.mkdir(parents=True,exist_ok=True)
  previous=prior.get('story_context',{})
@@ -105,7 +121,7 @@ def select_project(folder,look=None,series=None,*,show=None,topic=None,direction
   fields['story_guides']=selected['story_guides']
  elif all(prior.get(k)==selected[k] for k in KEYS) and prior.get('story_guides')==selected['story_guides']:
   fields['story_guides']=prior['story_guides']
- saved.write_text(json.dumps(fields,indent=2)+'\n',encoding='utf8')
+ saved.write_text(json.dumps(fields,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
  return selected
 def load_project(path):
  data=read(path)
@@ -114,17 +130,21 @@ def load_project(path):
  expected=resolve_story(read(saved))
  data.setdefault('look',expected['look'])
  data.setdefault('series',expected['series'])
+ data.setdefault('story_style',expected['story_style'])
  plan=resolve_story(data)
- if any(plan[k]!=expected[k] for k in ('look','method','series')):
-  raise ValueError('บทไม่ตรงกับภาพที่เลือก ให้ตรวจบรีฟเดิมก่อน หากผู้เรียนเปลี่ยนภาพให้เลือกใหม่ด้วย select --project')
+ if any(plan[k]!=expected[k] for k in ('look','story_style','method','series')):
+  raise ValueError('บทไม่ตรงกับภาพหรือวิธีเล่า ให้เทียบกับ workshop-selection.json และแก้เฉพาะส่วนที่ผู้เรียนเปลี่ยน')
  return plan
 def show_guides(selected,show):
  print(json.dumps(selected,ensure_ascii=False,indent=2))
+ print('วิธีเล่า',selected['story_style'],'· ภาพ',selected['visual_style'])
  for path in selected['instructions' if show=='full' else 'story_instructions']:
-  print('\n---',path,'---\n',Path(path).read_text(encoding='utf8'))
+  role='เขียนเรื่อง' if path in selected['story_instructions'] else 'สร้างภาพและกำกับช็อตเท่านั้น'
+  print('\n---',role,path,'---\n',Path(path).read_text(encoding='utf8'))
  context=selected['story_context']
  print('\n--- วิธีใช้คู่มือต้นฉบับกับโจทย์นี้ ---')
- print('ใช้พรอมต์เขียนเรื่องของชุดนี้ตั้งแต่คิดพล็อตจนจบ ห้ามเปลี่ยนชุดตามแนวเรื่องหรือใช้สูตรกลาง')
+ print('ใช้พรอมต์',selected['story_style'],'คิดพล็อตและเขียนบท ใช้',selected['visual_style'],'จัดฉากและผลิตภาพ')
+ print('คงโครงเรื่องของชุดเขียนบทเมื่อปรับช็อตให้สร้างได้จริง ห้ามเปลี่ยนชุดตามแนวเรื่องเอง')
  if context['mode']=='native':
   print('ใช้พรอมต์หลักคิดและเสนอพล็อตได้ทันทีเมื่อมีหัวข้อ ไม่ต้องขอบท เหตุการณ์หรือตอนจบล่วงหน้า')
  else:
@@ -152,6 +172,9 @@ def main():
  parser.add_argument('look',nargs='?')
  parser.add_argument('--project',type=Path,help='Save or resume the choice in an episode folder')
  parser.add_argument('--series',action=argparse.BooleanOptionalAction,help='Plan a connected series using the selected skill')
+ pairing=parser.add_mutually_exclusive_group()
+ pairing.add_argument('--story-style',type=str.upper,choices=list(CARDS),help='Writing style, defaults to the visual style')
+ pairing.add_argument('--keep-story',action='store_true',help='Change only the visuals in an existing project')
  parser.add_argument('--topic',help='Topic or genre for the selected native writing guide')
  edits=parser.add_mutually_exclusive_group()
  edits.add_argument('--direction',help='Explicit story requirements from the learner')
@@ -162,11 +185,12 @@ def main():
  a=parser.parse_args()
  if a.action=='select':
   mode='full' if a.full else 'story' if a.story else None
-  if a.topic is not None or a.direction is not None or a.clear_direction:mode=mode or 'story'
+  if a.keep_story and not a.project:parser.error('--keep-story requires --project')
+  if a.topic is not None or a.direction is not None or a.clear_direction or a.story_style or a.keep_story:mode=mode or 'story'
   if a.project:
-   selected=select_project(a.project.resolve(),a.look,a.series,show=mode,topic=a.topic,direction=a.direction,reset=a.clear_direction)
+   selected=select_project(a.project.resolve(),a.look,a.series,show=mode,topic=a.topic,direction=a.direction,reset=a.clear_direction,story_style=a.story_style,keep_story=a.keep_story)
   else:
-   selected=route(a.look,series=bool(a.series))
+   selected=route(a.look or a.story_style,series=bool(a.series),story_style=a.story_style)
    selected['story_context']=story_context(a.topic,a.direction)
    if mode:show_guides(selected,mode)
   if not mode:print(json.dumps(selected,ensure_ascii=False,indent=2))

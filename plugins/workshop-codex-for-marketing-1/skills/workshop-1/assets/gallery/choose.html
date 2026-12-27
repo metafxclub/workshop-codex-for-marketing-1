@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self' file:; script-src 'self' file: 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file:">
+<title>จับคู่ภาพกับวิธีเล่าเรื่อง · Workshop 01</title>
+<style>
+@font-face{font-family:Thai;src:url('../stage/thai.ttf')}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#fff5e5;--mint:#87ddcd;--amber:#ffbc76;--muted:#c1d2de;--line:#344858;--panel:#192b3b}
+body{margin:0;background:#101c29;color:var(--paper);font:16px/1.55 Thai,Tahoma,sans-serif}
+main{max-width:1312px;margin:auto;padding:30px clamp(16px,3.4vw,50px)}
+header,nav,.row,.eyebrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,.eyebrow{font:700 12px/1.4 Arial;letter-spacing:2px;color:var(--amber)}
+header span:last-child{color:var(--mint)}
+h1{font-size:clamp(27px,3vw,42px);margin:16px 0 0;line-height:1.4}
+h2,p,figure{margin:0}
+p{color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:start;gap:26px;margin-top:23px}
+nav{border-bottom:1px solid var(--line);justify-content:start;margin-bottom:17px;gap:24px}
+button,input,textarea{font:inherit;color:inherit;border:none}
+button{cursor:pointer;background:none;padding:0}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #b5cdfb;outline-offset:4px}
+[role=tab]{border-bottom:3px solid transparent;font-size:19px;padding:6px 2px 12px;color:var(--muted);font-weight:bold}
+[role=tab][aria-selected=true]{border-color:var(--amber);color:var(--amber)}
+#tabStory[aria-selected=true]{border-color:var(--mint);color:var(--mint)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+[hidden]{display:none!important}
+.card{background:var(--panel);border:2px solid transparent;text-align:left;overflow:hidden;border-radius:15px;display:flex;flex-direction:column;width:100%}
+.card:hover{background:#23384a;border-color:#58778d}
+.card[aria-pressed=true]{border-color:var(--amber)}
+#stories .card[aria-pressed=true]{border-color:var(--mint)}
+.row{width:100%;padding:12px;justify-content:flex-start;gap:8px;font-weight:bold;font-size:clamp(15px,1.27vw,19px)}
+i{display:inline-block;flex:none;color:#102032;background:var(--amber);border-radius:6px;font:bold 15px/1.2 Arial;padding:5px 7px}
+#stories i,.mint{background:var(--mint)}
+.card[aria-pressed=true] .row:after{content:'✓';margin-left:auto;color:var(--amber)}
+#stories .card[aria-pressed=true] .row:after{color:var(--mint)}
+figure{width:100%;aspect-ratio:1/1.22;overflow:hidden;display:flex;background:#e9eee7}
+img{width:100%;height:100%;object-fit:cover;object-position:center 49%}
+img+img,figure.duo img{width:50%;object-fit:contain}
+.desc{color:#d6e3eb;font-size:14.5px;padding:12px;display:block}
+#stories .card{padding-bottom:16px}
+#stories .desc{padding-top:0}
+.example{font-size:14px;display:block;margin:0 13px;border-top:1px solid var(--line);padding-top:12px;color:var(--mint)}
+.example b{display:block;font-size:12px;letter-spacing:.6px;margin-bottom:4px}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;position:sticky;top:14px}
+aside h2{font-size:22px;line-height:1.2}
+aside .row{padding:8px 0;font-size:16px}
+aside .row small{color:var(--muted);min-width:49px}
+#match{color:var(--mint);font-size:14px;text-decoration:underline;text-underline-offset:4px}
+label{font-weight:bold;display:block;margin:17px 0 7px}
+input,textarea{width:100%;min-width:0;background:#101c29;padding:10px 12px;border-radius:9px;border:1px solid #455b70}
+textarea{display:block;font-size:15px;color:#ffdda9;resize:vertical}
+#copy{background:var(--amber);color:#172536;font-weight:bold;border-radius:10px;padding:12px;width:100%;margin:14px 0 8px}
+#copy:hover{background:#ffd2a2}
+#status{font-size:14px;text-align:center}
+footer{margin-top:24px;font-size:14px;color:var(--muted)}
+@media(max-width:1100px){.layout{grid-template-columns:minmax(0,1fr) 294px;gap:16px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.row{font-size:17px}}
+@media(max-width:810px){.layout{grid-template-columns:1fr}aside{position:static}header{font-size:10px;letter-spacing:1px}main{padding-top:22px}.cards{gap:11px}}
+@media(max-width:520px){.row{padding:9px 8px;font-size:14px;gap:6px}.card .row{flex-wrap:wrap;align-items:center}.card .row strong{width:100%;order:3;font-size:15px}.desc{padding:8px;font-size:14px}i{font-size:13px;padding:4px 6px}nav{gap:16px}[role=tab]{font-size:17px}#stories{grid-template-columns:1fr}#stories .card .row strong{width:auto;order:0}}
+</style>
+<body>
+<main>
+<header><span>METAFXCLUB &nbsp; / &nbsp; WORKSHOP 01</span><span>CODEX FOR MARKETING</span></header>
+<h1>จับคู่ภาพกับวิธีเล่าเรื่อง</h1>
+<p>เลือกภาพแล้วใช้วิธีเล่าของชุดนั้นได้เลย หรือเปิดแท็บวิธีเล่าเรื่องเพื่อสลับคู่</p>
+<div class="layout">
+<section>
+<nav role="tablist" aria-label="จับคู่">
+<button id="tabImage" role="tab" aria-controls="images" aria-selected="true">01 &nbsp;เลือกภาพ</button>
+<button id="tabStory" role="tab" aria-controls="stories" aria-selected="false" tabindex="-1">02 &nbsp;วิธีเล่าเรื่อง</button>
+</nav>
+<div class="cards" id="images" role="tabpanel" aria-labelledby="tabImage"></div>
+<div class="cards" id="stories" role="tabpanel" aria-labelledby="tabStory" hidden></div>
+</section>
+<aside>
+<h2>คู่ที่เลือก</h2>
+<div id="pair" aria-live="polite">
+<div class="row"><small>ภาพ</small><i id="visualCode"></i><span id="visualName"></span></div>
+<div class="row"><small>วิธีเล่า</small><i class="mint" id="writerCode"></i><span id="writerName"></span></div>
+</div>
+<button id="match">ใช้วิธีเล่าตามภาพ</button>
+<label for="subject">อยากเล่าเรื่องอะไร</label>
+<input id="subject" placeholder="เช่น ผีโรงพยาบาล" maxlength="320">
+<label for="command">คำสั่งสำหรับ Codex</label>
+<textarea id="command" rows="4" readonly></textarea>
+<button id="copy">คัดลอกคำสั่ง</button>
+<p id="status" role="status">นำคำสั่งไปวางในแชต Codex ได้เลย</p>
+</aside>
+</div>
+<footer>ภาพ 6 ชุด × วิธีเล่า 6 แบบ จับคู่ได้ 36 แบบ &nbsp; · &nbsp; พากย์ไทยด้วย OmniVoice ในเครื่อง</footer>
+</main>
+<script src="./menu.js"></script>
+<script>
+const $=id=>document.getElementById(id)
+const tabs=[$('tabImage'),$('tabStory')]
+let visual='M1', story='M1', linked=true
+function showTab(index){
+ tabs.forEach((tab,i)=>{
+  tab.tabIndex=i===index?0:-1
+  tab.setAttribute('aria-selected',i===index)
+  $(tab.getAttribute('aria-controls')).hidden=i!==index
+ })
+}
+tabs.forEach((tab,i)=>{
+ tab.onclick=()=>showTab(i)
+ tab.onkeydown=e=>{
+  if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return
+  e.preventDefault()
+  let next=e.key==='Home'?0:e.key==='End'?1:1-i
+  showTab(next);tabs[next].focus()
+ }
+})
+function update(){
+ $('visualCode').textContent=visual
+ $('visualName').textContent=menu[visual].name
+ $('writerCode').textContent=story
+ $('writerName').textContent=menu[story].title
+ $('match').textContent=linked?'เลือกวิธีเล่าต่างจากภาพ':'กลับไปใช้วิธีเล่าตามภาพ'
+ let subject=$('subject').value.trim()
+ $('command').value='$workshop-1 '+(linked?'เลือก '+visual:'ใช้ภาพ '+visual+' เล่าเรื่องแบบ '+story)+(subject?' หัวข้อ '+subject:'')
+ $('status').textContent='นำคำสั่งไปวางในแชต Codex ได้เลย'
+ for(let [code] of Object.entries(menu)){
+  $('image'+code).setAttribute('aria-pressed',code===visual)
+  $('story'+code).setAttribute('aria-pressed',code===story)
+ }
+}
+for(let [code,item] of Object.entries(menu)){
+ for(let isStory of [false,true]){
+  let button=document.createElement('button')
+  button.id=(isStory?'story':'image')+code
+  button.className='card'
+  let name=isStory?item.title:item.name
+  let pics=item.pics.map(id=>'<img src="'+id+'.jpg" alt="">').join('')
+  button.innerHTML='<span class="row"><i>'+code+'</i><strong>'+name+'</strong></span>'+
+   (isStory?'':'<figure class="'+(item.pics.length>1?'duo':'')+'">'+pics+'</figure>')+
+   '<span class="desc">'+item.how+'</span>'+
+   (isStory?'<span class="example"><b>ตัวอย่างแนวคิด</b>'+item.example+'</span>':'')
+  button.onclick=()=>{
+   if(isStory){ story=code;linked=false }
+   else{ visual=code;if(linked)story=code }
+   update()
+  }
+  $(isStory?'stories':'images').appendChild(button)
+ }
+}
+$('match').onclick=()=>{
+ if(linked){showTab(1);$('tabStory').focus()}
+ else{story=visual;linked=true;update()}
+}
+$('subject').oninput=update
+$('copy').onclick=async()=>{
+ const cmd=$('command')
+ let copied=false
+ try{await navigator.clipboard.writeText(cmd.value);copied=true}
+ catch{
+  cmd.focus();cmd.select()
+  try{copied=document.execCommand('copy')}catch{}
+ }
+ $('status').textContent=copied?'คัดลอกแล้ว วางในแชต Codex ได้เลย':'เลือกข้อความไว้แล้ว กด Ctrl+C หรือ ⌘C เพื่อคัดลอก'
+}
+update()
+</script>
+</body>
+</html>

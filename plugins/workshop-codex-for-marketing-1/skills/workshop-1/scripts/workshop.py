@@ -1,5 +1,5 @@
 """Local CLI for the Codex workshop. No server or credentials needed."""
-import argparse,sys
+import argparse,json,sys
 from pathlib import Path
 from sources import LOOKS,STORIES,resolve_story,load_project,checked_story
 from setup import HERE,ROOT,CONFIG,VOICE,read,run
@@ -7,7 +7,7 @@ ASSETS=ROOT/'assets'
 BANK=read(VOICE/'voices.json')
 VARIANTS={(r['voice'],r['file']) for r in read(VOICE/'variants.json')}
 URL='https://github.com/metafxclub/workshop-codex-for-marketing-1'
-FIELDS={'title','look','method','series','brief','lines','fps','seconds','steps'}
+FIELDS={'title','look','story_style','method','series','brief','lines','fps','seconds','steps'}
 OPTIONS={
  'mood':'normal calm whisper fear urgent sad laugh horror',
  'action':'listen stand walk open point shock',
@@ -42,15 +42,25 @@ def validate(data):
   for k in ('radio','side'):
    if k in l:require(type(l[k]) is bool,f'Line {i} use a boolean for {k}')
  return data
+def menu_rows():
+ # The offline picker loads this same JSON literal as a classic local script.
+ raw=(ASSETS/'gallery/menu.js').read_text(encoding='utf8')
+ return json.loads(raw.removeprefix('const menu = '))
 def welcome():
  for name in ['board','01','03','04','07','08','09','10']:
   if not (ASSETS/'gallery'/(name+'.jpg')).is_file():sys.exit('Missing gallery image '+name)
  print('Workshop Codex for Marketing - 1')
  print('![เลือกภาพสำหรับละครของคุณ]('+str((ASSETS/'gallery/board.jpg').as_posix())+')')
+ chooser=ASSETS/'gallery/choose.html'
+ if not chooser.is_file():sys.exit('Missing workshop picker')
+ print('[เปิดแท็บเลือกภาพและวิธีเล่าเรื่อง]('+chooser.as_posix()+')')
+ print('\n| รหัส | ภาพ | วิธีเล่าเรื่อง |\n|---|---|---|')
+ for code,item in menu_rows().items():print('|',code,'|',item['name'],'|',item['how'],'|')
+ print('\nเลือก M1 รหัสเดียว ใช้ทั้งภาพและวิธีเล่าของ M1 หรือสลับได้ทั้ง 36 คู่ เช่น “ใช้ภาพ M2 เล่าแบบ M1 เรื่องผีโรงพยาบาล”')
  print('[ดูภาพแยกและฟังเสียงครบทุกคน]('+URL+'#readme)')
  for code in ['m08-voice','f02-voice','OmniVoice-Reel']:
   print((VOICE/(code+'.mp3')).as_posix())
- print('ชอบภาพไหนใน M1–M6 ครับ? บอกแค่หัวข้อก็ได้ ผมจะใช้วิธีเล่าของภาพนั้นคิดพล็อตให้ ถ้ามีฉากหรือตอนจบในใจ บอกเพิ่มได้เลยครับ')
+ print('ชอบภาพไหน และอยากทำเรื่องอะไรครับ? ถ้าอยากใช้วิธีเล่าของอีกชุด บอกรหัสเพิ่มได้เลยครับ')
 def validate_timeline(path):
  return resolve_story(load_project(path))
 def main():
@@ -73,7 +83,7 @@ def main():
  story=args.story.resolve()
  data=validate(load_project(story))
  checked_story(story.parent,data)
- print('OK',data['title'],len(data['lines']),LOOKS[data['look']]['name'],STORIES[data['method']]['name'],flush=True)
+ print('OK',data['title'],len(data['lines']),'ภาพ',LOOKS[data['look']]['name'],'เล่าแบบ',data['story_style'],STORIES[data['method']]['name'],flush=True)
  if cmd=='validate':return
  if ROOT in story.parents:sys.exit('Copy the example into a separate project folder first.')
  from native import prepare,render_native

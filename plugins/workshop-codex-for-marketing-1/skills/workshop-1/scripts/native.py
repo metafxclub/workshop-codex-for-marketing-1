@@ -2,7 +2,7 @@
 from pathlib import Path
 import os,shutil,subprocess as sp,sys,json,tempfile,re
 from setup import CONFIG,ROOT,HERE,read,run
-from sources import checked_story
+from sources import checked_story,KEYS
 def write(path,data):
  path.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf8')
 def need(file):
@@ -87,7 +87,7 @@ def render_native(work,data,preview=False,stills=False):
  p=work/'native'/key
  if not (p/'dispatch.json').is_file():prepare(work,data)
  record=read(p/'dispatch.json')
- if any(record.get(k)!=sel[k] for k in ('look','engine','revision','mode','method','series','story_guides','story_context')):
+ if any(record.get(k)!=sel[k] for k in (*KEYS,'mode','story_guides','story_context')):
   raise ValueError('Run prepare for this selection first and check the native story guides')
  if record.get('brief')!=data.get('brief') or record.get('story')!=data['title']:
   raise ValueError('บรีฟหรือชื่อเรื่องเปลี่ยนไป ให้ทบทวนบทและรัน prepare อีกครั้ง')
