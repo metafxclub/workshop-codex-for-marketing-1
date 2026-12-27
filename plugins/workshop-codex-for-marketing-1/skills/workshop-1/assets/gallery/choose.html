@@ -42,6 +42,7 @@ img+img,figure.duo img{width:50%;object-fit:contain}
 #stories .card{padding-bottom:16px}
 #stories .desc{padding-top:0}
 .example{font-size:14px;display:block;margin:0 13px;border-top:1px solid var(--line);padding-top:12px;color:var(--mint)}
+.fits{display:block;margin-top:6px;color:var(--amber);font-size:14px}
 .example b{display:block;font-size:12px;letter-spacing:.6px;margin-bottom:4px}
 aside{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;position:sticky;top:14px}
 aside h2{font-size:22px;line-height:1.2}
@@ -134,7 +135,7 @@ for(let [code,item] of Object.entries(menu)){
   let pics=item.pics.map(id=>'<img src="'+id+'.jpg" alt="">').join('')
   button.innerHTML='<span class="row"><i>'+code+'</i><strong>'+name+'</strong></span>'+
    (isStory?'':'<figure class="'+(item.pics.length>1?'duo':'')+'">'+pics+'</figure>')+
-   '<span class="desc">'+item.how+'</span>'+
+   '<span class="desc">'+item.how+'<span class="fits">เหมาะกับ'+item.fits+'</span></span>'+
    (isStory?'<span class="example"><b>ตัวอย่างแนวคิด</b>'+item.example+'</span>':'')
   button.onclick=()=>{
    if(isStory){ story=code;linked=false }

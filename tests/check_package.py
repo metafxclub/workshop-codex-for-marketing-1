@@ -50,9 +50,33 @@ class Package(unittest.TestCase):
   self.assertEqual(list(items),list(sources.CARDS))
   self.assertIn('choose.html',out.getvalue())
   self.assertIn('ใช้ภาพ M2 เล่าแบบ M1',out.getvalue())
+  self.assertEqual(out.getvalue().count(cli.choice_guide()),1)
+  self.assertIn(cli.choice_guide(),(REPO/'README.md').read_text('utf8'))
+  self.assertIn('| หมายเลข | สไตล์ภาพ | วิธีเล่าเรื่อง | เหมาะกับเรื่อง |',out.getvalue())
+  self.assertEqual(len(re.findall(r'^\| M[1-6] \|',out.getvalue(),re.M)),6)
+  self.assertLess(out.getvalue().index('| M6 |'),out.getvalue().index('**วิธีเลือก**'))
+  self.assertLess(out.getvalue().index('**วิธีเลือก**'),out.getvalue().index('board.jpg'))
+  for example in ('เลือก M1 เรื่องผีโรงพยาบาล','คงบทเดิม เปลี่ยนเฉพาะภาพเป็น M4','36 แบบ','m08-voice.mp3','f02-voice.mp3'):
+   self.assertIn(example,out.getvalue())
   for code,item in items.items():
-   self.assertIn('| '+code+' | '+item['name']+' | '+item['how'],out.getvalue())
+   self.assertTrue(item['summary'] and item['fits'])
+   self.assertIn('| '+code+' | '+item['name']+' | '+item['summary']+' | '+item['fits']+' |',out.getvalue())
    for pic in item['pics']:self.assertTrue((cli.ASSETS/'gallery'/(pic+'.jpg')).is_file())
+ @unittest.skipUnless(sys.platform=='win32','Windows extended paths')
+ def test_long_cache_guide(self):
+  with tempfile.TemporaryDirectory() as tmp:
+   note=Path(tmp)/('workshop-'+'a'*103)/('module-'+'b'*103)/'references--story-engine.md.txt'
+   self.assertGreater(len(str(note)),260)
+   extended=Path('\\\\?\\'+str(note))
+   extended.parent.mkdir(parents=True)
+   try:
+    extended.write_bytes(b'guide\r\n')
+    self.assertTrue(sources.checked(note,hashlib.sha256(b'guide\n').hexdigest()))
+    self.assertFalse(sources.checked(note,'modified'))
+   finally:
+    extended.unlink(missing_ok=True)
+    extended.parent.rmdir()
+    extended.parent.parent.rmdir()
  def test_all_pairings(self):
   visual=['motion','town','cartoon','paper','ghost','shadow']
   styles=['S','T','R4','R6','G','R1']

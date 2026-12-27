@@ -11,6 +11,11 @@ BASE=HOME/'engines'
 def archive(key,name):
  return ROOT/'assets/upstream'/key/(name.replace('/','--')+'.txt')
 def checked(file,expect):
+ # A deep Codex cache can put bundled guides beyond the Windows legacy path limit.
+ if os.name=='nt' and len(str(file))>=260:
+  path=str(file.absolute())
+  if not path.startswith('\\\\?\\'):
+   file=Path('\\\\?\\UNC\\'+path[2:] if path.startswith('\\\\') else '\\\\?\\'+path)
  return file.is_file() and hashlib.sha256(file.read_bytes().replace(b'\r\n',b'\n')).hexdigest()==expect
 def verify(key,folder):
  spec=SOURCES[key]

@@ -71,6 +71,7 @@ def main():
    dest=copy_skill(args.skill_dir or Path.home()/'.agents/skills')
    print('Standalone Codex skill installed • $workshop-1')
   if not (dest/'SKILL.md').is_file():sys.exit('Skill was not copied to '+str(dest))
+  run(sys.executable,'-B','-X','utf8',dest/'scripts/sources.py','check')
  print('SKILL • '+str(dest/'SKILL.md'),flush=True)
  run(sys.executable,'-B','-X','utf8',dest/'scripts/workshop.py','gallery')
 if __name__=='__main__':main()

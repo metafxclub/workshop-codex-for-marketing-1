@@ -46,21 +46,32 @@ def menu_rows():
  # The offline picker loads this same JSON literal as a classic local script.
  raw=(ASSETS/'gallery/menu.js').read_text(encoding='utf8')
  return json.loads(raw.removeprefix('const menu = '))
+def choice_guide():
+ rows=['| หมายเลข | สไตล์ภาพ | วิธีเล่าเรื่อง | เหมาะกับเรื่อง |','|---|---|---|---|']
+ for code,item in menu_rows().items():
+  rows.append(f"| {code} | {item['name']} | {item['summary']} | {item['fits']} |")
+ return '\n'.join(rows)+"""
+
+**วิธีเลือก** บอกหัวข้อสั้น ๆ ก็เริ่มได้ แนวเรื่องในตารางเป็นเพียงคำแนะนำ
+
+- **ใช้คู่เดิม** พิมพ์ “เลือก M1 เรื่องผีโรงพยาบาล” จะได้ทั้งภาพและวิธีเล่าของ M1
+- **สลับคู่** พิมพ์ “ใช้ภาพ M2 เล่าแบบ M1 เรื่องผีโรงพยาบาล” จะได้ภาพเมืองบล็อก 3D กับโครงเรื่องห้าช่วงของ M1
+- **มีบทอยู่แล้ว** พิมพ์ “คงบทเดิม เปลี่ยนเฉพาะภาพเป็น M4” เพื่อใช้ภาพกระดาษตัด
+
+จับคู่ได้ 36 แบบ เลือกภาพ M1 แบบหน้าตรงหรือหันข้างได้ ส่วนภาพ M2 เลือกแบบปกติ เทปหลอน หรือกล้องวงจรปิดได้"""
 def welcome():
  for name in ['board','01','03','04','07','08','09','10']:
   if not (ASSETS/'gallery'/(name+'.jpg')).is_file():sys.exit('Missing gallery image '+name)
- print('Workshop Codex for Marketing - 1')
- print('![เลือกภาพสำหรับละครของคุณ]('+str((ASSETS/'gallery/board.jpg').as_posix())+')')
  chooser=ASSETS/'gallery/choose.html'
  if not chooser.is_file():sys.exit('Missing workshop picker')
+ print('\n## เลือกภาพและวิธีเล่าเรื่อง M1–M6\n')
+ print(choice_guide())
+ print('\n![เลือกภาพสำหรับละครของคุณ]('+str((ASSETS/'gallery/board.jpg').as_posix())+')\n')
  print('[เปิดแท็บเลือกภาพและวิธีเล่าเรื่อง]('+chooser.as_posix()+')')
- print('\n| รหัส | ภาพ | วิธีเล่าเรื่อง |\n|---|---|---|')
- for code,item in menu_rows().items():print('|',code,'|',item['name'],'|',item['how'],'|')
- print('\nเลือก M1 รหัสเดียว ใช้ทั้งภาพและวิธีเล่าของ M1 หรือสลับได้ทั้ง 36 คู่ เช่น “ใช้ภาพ M2 เล่าแบบ M1 เรื่องผีโรงพยาบาล”')
  print('[ดูภาพแยกและฟังเสียงครบทุกคน]('+URL+'#readme)')
- for code in ['m08-voice','f02-voice','OmniVoice-Reel']:
-  print((VOICE/(code+'.mp3')).as_posix())
- print('ชอบภาพไหน และอยากทำเรื่องอะไรครับ? ถ้าอยากใช้วิธีเล่าของอีกชุด บอกรหัสเพิ่มได้เลยครับ')
+ print('\n'+' · '.join(f"[{label}]({(VOICE/(code+'.mp3')).as_posix()})" for code,label in
+       [('m08-voice','ฟังคราม'),('f02-voice','ฟังแพร'),('OmniVoice-Reel','ฟังเสียงรวม')]))
+ print('\nอยากใช้ภาพแบบไหนและเล่าเรื่องอะไรครับ?')
 def validate_timeline(path):
  return resolve_story(load_project(path))
 def main():
