@@ -2,7 +2,7 @@
 from pathlib import Path
 import os,shutil,subprocess as sp,sys,json,tempfile,re
 from setup import CONFIG,ROOT,HERE,read,run
-from sources import project_route
+from sources import checked_story
 def write(path,data):
  path.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf8')
 def need(file):
@@ -14,7 +14,7 @@ def copy_once(src,dst):
   if src.is_dir():shutil.copytree(src,dst,ignore=shutil.ignore_patterns('node_modules','__pycache__'))
   else:shutil.copyfile(src,dst)
 def prepare(work,data):
- r=project_route(data);key=r['engine'];root=Path(r['root'])
+ r=checked_story(work,data);key=r['engine'];root=Path(r['root'])
  project=work/'native'/key
  project.mkdir(parents=True,exist_ok=True)
  if key=='motion':
@@ -37,7 +37,7 @@ def prepare(work,data):
   copy_once(root/'references/style-2d-thai-ghost.md',project/'direction-guide.md')
  r.update(project=str(project),story=data['title'],brief=data.get('brief'),voice='OmniVoice')
  write(project/'dispatch.json',r)
- print('Read the original skill files now, then author the episode in',project)
+ print('Use the selected writing and production guides for staging in',project)
  for p in r['instructions']:print(p)
  return project
 def executable(name):
@@ -82,11 +82,12 @@ def render_shadow(root,p,data,work,build,width,cfg):
 def render_native(work,data,preview=False,stills=False):
  cfg=read(CONFIG)
  if not cfg['provider']==data['provider']=='OmniVoice':raise ValueError('OmniVoice required')
- sel=project_route(data);key=sel['engine'];root=Path(sel['root'])
+ sel=checked_story(work,data);key=sel['engine'];root=Path(sel['root'])
+ if data.get('story_context')!=sel['story_context']:raise ValueError('โจทย์เปลี่ยน ให้ทบทวนบทและสร้างเสียงใหม่')
  p=work/'native'/key
  if not (p/'dispatch.json').is_file():prepare(work,data)
  record=read(p/'dispatch.json')
- if any(record.get(k)!=sel[k] for k in ('look','engine','revision','mode','method','series')):
+ if any(record.get(k)!=sel[k] for k in ('look','engine','revision','mode','method','series','story_guides','story_context')):
   raise ValueError('Run prepare for this selection first and check the native story guides')
  if record.get('brief')!=data.get('brief') or record.get('story')!=data['title']:
   raise ValueError('บรีฟหรือชื่อเรื่องเปลี่ยนไป ให้ทบทวนบทและรัน prepare อีกครั้ง')

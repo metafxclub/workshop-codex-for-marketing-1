@@ -88,18 +88,63 @@ class Package(unittest.TestCase):
    sources.select_project(a,'M1',False)
    self.assertEqual(cli.validate(sources.load_project(story))['method'],'S')
    self.assertEqual(sources.select_project(b)['method'],'T')
+ def test_topic_first_then_guidance(self):
+  with tempfile.TemporaryDirectory() as d,patch.object(sources,'source',return_value=Path('mock')),patch.object(sources,'show_guides'):
+   folder=Path(d)
+   topic='เรื่องผีเกี่ยวกับโรงพยาบาล'
+   req='ให้คนไข้ช่วยพยาบาล จบแบบซึ้ง'
+   start=sources.select_project(folder,'M1',show='story',topic=topic)
+   self.assertEqual(start['story_context'],dict(topic=topic,direction=None,mode='native'))
+   self.assertFalse((folder/'story.json').exists())
+   self.assertEqual((start['engine'],start['method']),('motion','S'))
+   guided=sources.select_project(folder,show='story',direction=req)
+   self.assertEqual(guided['story_context'],dict(topic=topic,direction=req,mode='guided'))
+   for k in ('story_instructions','story_guides','method','engine','mode'):
+    self.assertEqual(guided[k],start[k])
+   self.assertEqual(sources.select_project(folder)['story_context'],guided['story_context'])
+   self.assertEqual(sources.select_project(folder,reset=True)['story_context'],start['story_context'])
+   sources.select_project(folder,direction=req)
+   updated=sources.select_project(folder,topic='ท่องทะเล')
+   self.assertEqual(updated['story_context'],dict(mode='native',topic='ท่องทะเล',direction=None))
+   with self.assertRaises(ValueError):sources.select_project(folder,direction=' ')
+ def test_require_the_native_prompt_not_a_preexisting_script(self):
+  with tempfile.TemporaryDirectory() as d,patch.object(sources,'source',return_value=Path('mock')),patch.object(sources,'show_guides'):
+   folder=Path(d)
+   plan=cli.validate(read(SKILL/'examples/first.json'))
+   with self.assertRaises(ValueError):sources.checked_story(folder,plan)
+   sources.select_project(folder,'M1')
+   with self.assertRaises(ValueError):sources.checked_story(folder,plan)
+   sources.select_project(folder,show='story',topic='โรงพยาบาล')
+   self.assertEqual(sources.checked_story(folder,plan)['story_context']['mode'],'native')
+   saved=folder/sources.SELECTION
+   rec=read(saved)
+   for k,v in [('engine','ghost'),('story_guides',{}),('revision','old'),('story_context',{'mode':'other'})]:
+    saved.write_text(json.dumps(dict(rec,**{k:v})),encoding='utf8')
+    with self.assertRaises(ValueError):sources.checked_story(folder,plan)
  if NATIVE:
   def test_installed_guides_and_dispatch(self):
    import native,subprocess,contextlib,io
    with tempfile.TemporaryDirectory() as d:
     for tag in [*sources.CARDS,'02','03','05','06','M5-series']:
      folder=Path(d)/tag
-     cmd=[sys.executable,'-B','-X','utf8',SKILL/'scripts/sources.py','select',tag.split('-')[0],'--story','--project',folder]
+     cmd=[sys.executable,'-B','-X','utf8',SKILL/'scripts/sources.py','select',tag.split('-')[0],'--topic','ผีโรงพยาบาล','--project',folder]
      if tag.endswith('-series'):cmd.append('--series')
      printed=subprocess.check_output(cmd,encoding='utf8')
      selected=sources.select_project(folder)
+     self.assertEqual(selected['story_context']['mode'],'native')
+     self.assertIn('ใช้พรอมต์หลักคิดและเสนอพล็อต',printed)
+     self.assertFalse((folder/'story.json').exists())
      for guide in selected['story_instructions']:
       self.assertIn(Path(guide).read_text('utf8').strip(),printed)
+     follow=cmd[:6]+['--project',folder,'--direction','ให้คนไข้เป็นคนช่วยพยาบาล']
+     revised=subprocess.check_output(follow,encoding='utf8')
+     self.assertIn('ให้ AI ช่วยเรียบเรียง',revised)
+     adjusted=sources.select_project(folder)
+     self.assertEqual(adjusted['story_context']['mode'],'guided')
+     self.assertEqual(adjusted['story_context']['topic'],'ผีโรงพยาบาล')
+     self.assertEqual(adjusted['story_guides'],selected['story_guides'])
+     for guide in selected['story_instructions']:
+      self.assertIn(Path(guide).read_text('utf8').strip(),revised)
      data=read(SKILL/'examples/first.json')
      data.pop('look')
      story=folder/'story.json'
@@ -111,6 +156,7 @@ class Package(unittest.TestCase):
      for k in ('look','series','method','engine','mode','revision','story_instructions'):
       self.assertEqual(dispatch[k],selected[k],(tag,k))
      self.assertEqual(dispatch['brief'],data['brief'])
+     self.assertEqual(dispatch['story_context'],adjusted['story_context'])
  def test_voices(self):
   files={v['file'] for row in cli.BANK.values() for v in row['tracks'].values()}
   files.update(v for _,v in cli.VARIANTS)
