@@ -24,6 +24,8 @@ def copy_skill(folder):
   marker.write_text(SELECTOR,encoding='utf8')
  return target
 def native(cli):
+ if os.getenv('CODEX_HOME'):
+  Path(os.environ['CODEX_HOME']).expanduser().mkdir(parents=True,exist_ok=True)
  def capture(*args):
   return sp.check_output([cli,'plugin',*map(str,args),'--json'],encoding='utf8')
  def listed():
@@ -50,16 +52,19 @@ def main():
  dest=SKILL
  if not args.check:
   cli=shutil.which('codex')
+  if not cli and os.name=='nt' and os.getenv('LOCALAPPDATA'):
+   desktop=Path(os.environ['LOCALAPPDATA'])/'Programs/OpenAI/Codex/bin/codex.exe'
+   if desktop.is_file():cli=str(desktop)
   if cli and not args.skill_dir:
    has_plugin=sp.run([cli,'plugin','add','--help'],stdout=sp.DEVNULL,stderr=sp.DEVNULL).returncode==0
   else:has_plugin=False
   if has_plugin:
    dest=native(cli)
-   print('Codex plugin enabled • '+SELECTOR)
+   print('Codex plugin enabled • '+SELECTOR,flush=True)
   else:
    dest=copy_skill(args.skill_dir or Path.home()/'.agents/skills')
    print('Standalone Codex skill installed • $workshop-1')
   if not (dest/'SKILL.md').is_file():sys.exit('Skill was not copied to '+str(dest))
- print('SKILL • '+str(dest/'SKILL.md'))
+ print('SKILL • '+str(dest/'SKILL.md'),flush=True)
  run(sys.executable,'-B','-X','utf8',dest/'scripts/workshop.py','gallery')
 if __name__=='__main__':main()
