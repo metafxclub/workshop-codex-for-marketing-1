@@ -5,6 +5,7 @@ os.environ.update(HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',HF_HUB_DISABLE_TEL
 import numpy as np, soundfile as sf
 from scipy.signal import resample_poly, butter, sosfilt
 from setup import CONFIG,VOICE,read,digest
+from sources import resolve_story,load_project
 from omnivoice import OmniVoice
 import torch
 RATE=48000
@@ -70,7 +71,7 @@ def stamp(s):
  return '%02d:%02d:%02d,%03d'%(ms//3600000,ms//60000%60,ms//1000%60,ms%1000)
 def render(f):
  work=f.parent
- plan=read(f)
+ plan=resolve_story(load_project(f))
  takes=make(plan,work/'takes',plan.get('steps',18))
  audio=[np.zeros(int(.12*RATE))];clock=len(audio[0]);captions=[]
  for i,(row,(file,recipe)) in enumerate(zip(plan['lines'],takes)):

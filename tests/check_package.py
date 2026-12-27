@@ -1,5 +1,6 @@
-"""Run before release and on a new clone with python -B tests/check_package.py."""
-import sys,json,hashlib,re,copy,unittest
+"""Run on a new clone with python -B tests/check_package.py. Add --native after installation."""
+import sys,json,hashlib,re,copy,unittest,tempfile
+from unittest.mock import patch
 from pathlib import Path
 REPO=Path(__file__).resolve().parents[1]
 NAME='workshop-codex-for-marketing-1'
@@ -7,7 +8,10 @@ PLUGIN=REPO/'plugins'/NAME
 SKILL=PLUGIN/'skills/workshop-1'
 sys.path.insert(0,str(SKILL/'scripts'))
 import workshop as cli
+import sources
 from setup import read,digest,VOICE
+NATIVE='--native' in sys.argv
+if NATIVE:sys.argv.remove('--native')
 class Package(unittest.TestCase):
  def test_registration(self):
   listed=read(REPO/'.agents/plugins/marketplace.json')['plugins']
@@ -25,7 +29,6 @@ class Package(unittest.TestCase):
   for code in ['01','03','04','07','08','09','10','board']:
    self.assertTrue((cli.ASSETS/'gallery'/(code+'.jpg')).read_bytes().startswith(b'\xff\xd8'))
  def test_native_modules(self):
-  import sources
   self.assertEqual(len(sources.CARDS),6)
   self.assertEqual({cli.LOOKS[k]['engine'] for k in sources.CARDS.values()},set(sources.SOURCES))
   for key,spec in sources.SOURCES.items():
@@ -39,6 +42,75 @@ class Package(unittest.TestCase):
    plan=read(SKILL/'examples/first.json');plan.update(look=card,method=cli.LOOKS[k]['methods'][0])
    self.assertEqual(cli.validate(plan)['look'],k)
   cli.validate(read(SKILL/'examples/town/story.json'))
+ def test_native_story_choices(self):
+  expected={'M1':('motion','S'),'M2':('town','T'),'M3':('cartoon','R4'),
+            'M4':('paper','R6'),'M5':('ghost','G'),'M6':('shadow','R1')}
+  example=read(SKILL/'examples/first.json')
+  self.assertNotIn('method',example)
+  with patch.object(sources,'source',side_effect=lambda key:Path('native')/key):
+   for card,(engine,method) in expected.items():
+    for series in [True,False]:
+     plan=cli.validate(dict(example,look=card.lower(),series=series))
+     selected=sources.project_route(plan)
+     self.assertEqual(plan['brief'],example['brief'])
+     self.assertEqual((selected['engine'],selected['method']),(engine,'GS' if card=='M5' and series else method))
+     guides=selected['story_instructions']
+     self.assertTrue(guides)
+     self.assertEqual(guides,selected['instructions'][:len(guides)])
+     for path in guides:
+      self.assertIn(Path(path).relative_to(Path('native')/engine).as_posix(),sources.SOURCES[engine]['checks'])
+     if card=='M5':
+      names=[Path(f).name for f in guides]
+      self.assertIn('story-engine.md',names)
+      self.assertEqual('series-engine.md' in names,series)
+      if series:self.assertLess(names.index('series-engine.md'),names.index('story-engine.md'))
+   for number,method in enumerate(('S','S','S','T','T','T','R4','R6','G','R1'),1):
+    self.assertEqual(cli.validate(dict(example,look='%02d'%number))['method'],method)
+   self.assertTrue(cli.validate(dict(example,look='09',method='GS'))['series'])
+   for edit in [dict(look='M5',method='G',series=True),dict(look='M2',method='GS'),
+                dict(look='M4',series='false'),dict(brief=' '),dict(brief={})]:
+    with self.assertRaises(ValueError):cli.validate(dict(example,**edit))
+ def test_resume_with_client_brief(self):
+  with tempfile.TemporaryDirectory() as d,patch.object(sources,'source',return_value=Path('mock')):
+   base=Path(d);a=base/'episode';b=base/'other'
+   sources.select_project(a,'M5',True)
+   sources.select_project(b,'06')
+   self.assertEqual(sources.select_project(a)['method'],'GS')
+   self.assertEqual(sources.select_project(b)['mode'],'cctv')
+   story=a/'story.json';data=read(SKILL/'examples/first.json');data.pop('look')
+   for brief in ['ให้แม่ลูกกลับมาเจอกัน','จบอบอุ่น ให้แม่เป็นคนพูดประโยคสุดท้าย']:
+    data['brief']=brief
+    story.write_text(json.dumps(data),encoding='utf8')
+    resolved=cli.validate(sources.load_project(story))
+    self.assertEqual((resolved['method'],resolved['brief']),('GS',brief))
+   story.write_text(json.dumps(dict(data,look='M1')),encoding='utf8')
+   with self.assertRaises(ValueError):sources.load_project(story)
+   sources.select_project(a,'M1',False)
+   self.assertEqual(cli.validate(sources.load_project(story))['method'],'S')
+   self.assertEqual(sources.select_project(b)['method'],'T')
+ if NATIVE:
+  def test_installed_guides_and_dispatch(self):
+   import native,subprocess,contextlib,io
+   with tempfile.TemporaryDirectory() as d:
+    for tag in [*sources.CARDS,'02','03','05','06','M5-series']:
+     folder=Path(d)/tag
+     cmd=[sys.executable,'-B','-X','utf8',SKILL/'scripts/sources.py','select',tag.split('-')[0],'--story','--project',folder]
+     if tag.endswith('-series'):cmd.append('--series')
+     printed=subprocess.check_output(cmd,encoding='utf8')
+     selected=sources.select_project(folder)
+     for guide in selected['story_instructions']:
+      self.assertIn(Path(guide).read_text('utf8').strip(),printed)
+     data=read(SKILL/'examples/first.json')
+     data.pop('look')
+     story=folder/'story.json'
+     story.write_text(json.dumps(data),encoding='utf8')
+     plan=cli.validate(sources.load_project(story))
+     with contextlib.redirect_stdout(io.StringIO()):
+      target=native.prepare(folder,plan)
+     dispatch=read(target/'dispatch.json')
+     for k in ('look','series','method','engine','mode','revision','story_instructions'):
+      self.assertEqual(dispatch[k],selected[k],(tag,k))
+     self.assertEqual(dispatch['brief'],data['brief'])
  def test_voices(self):
   files={v['file'] for row in cli.BANK.values() for v in row['tracks'].values()}
   files.update(v for _,v in cli.VARIANTS)

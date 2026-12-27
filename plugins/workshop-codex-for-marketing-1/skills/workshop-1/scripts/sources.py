@@ -5,6 +5,7 @@ from setup import HOME,ROOT,read
 
 SOURCES=read(ROOT/'assets/sources.json')
 LOOKS={i['look']:i for i in read(ROOT/'assets/looks.json')}
+STORIES=read(ROOT/'assets/stories.json')
 CARDS={'M1':'01','M2':'04','M3':'07','M4':'08','M5':'09','M6':'10'}
 BASE=HOME/'engines'
 def archive(key,name):
@@ -42,12 +43,64 @@ def source(key,install=False):
    work.rename(folder)
  if git(folder,'rev-parse','HEAD')!=rev:raise ValueError('Changed module revision: '+str(folder))
  return verify(key,folder)
-def route(look):
- look=CARDS.get(str(look).upper(),look)
- if look not in LOOKS:raise ValueError('Invalid look '+str(look))
+def resolve_story(data):
+ """Normalize old project IDs and bind the narrative before writing or speaking."""
+ look=data.get('look')
+ if not isinstance(look,str):raise ValueError('เลือกภาพ M1–M6 หรือรหัสเดิม 01–10')
+ look=look.strip().upper()
+ look=CARDS.get(look,look)
+ if look not in LOOKS:raise ValueError('เลือกภาพ M1–M6 หรือรหัสเดิม 01–10')
+ methods=LOOKS[look]['methods']
+ series=data.get('series',data.get('method')=='GS')
+ if type(series) is not bool:raise ValueError('series must be a boolean')
+ method='GS' if series and 'GS' in methods else methods[0]
+ if 'method' in data and data['method']!=method:
+  raise ValueError('วิธีเล่าเดิมไม่ตรงกับภาพหรือจำนวนตอน ให้ลบช่อง method แล้วใช้วิธีของภาพที่เลือก')
+ if 'brief' in data and (not isinstance(data['brief'],str) or not data['brief'].strip()):
+  raise ValueError('brief must be nonempty text')
+ return dict(data,look=look,method=method,series=series)
+def route(look,*,series=False):
+ choice=resolve_story(dict(look=look,series=series))
+ look=choice['look']
  row=LOOKS[look];key=row['engine'];spec=SOURCES[key]
  folder=source(key)
- return dict(look=look,engine=key,revision=spec['commit'],root=str(folder),instructions=[str(folder/f) for f in spec['read']],mode=row['mode'],entry=row['entry'])
+ guides=spec['story']
+ if series:guides=spec.get('series_story',guides)
+ paths=list(dict.fromkeys([*guides,*spec['read']]))
+ return dict(**choice,engine=key,revision=spec['commit'],root=str(folder),
+             story_name=STORIES[choice['method']]['name'],
+             story_instructions=[str(folder/f) for f in guides],
+             instructions=[str(folder/f) for f in paths],mode=row['mode'],entry=row['entry'])
+def project_route(data):
+ choice=resolve_story(data)
+ return route(choice['look'],series=choice['series'])
+SELECTION='workshop-selection.json'
+def select_project(folder,look=None,series=None):
+ """Remember the choice in this episode only, before there is a script."""
+ saved=folder/SELECTION
+ prior={}
+ if saved.is_file():prior=resolve_story(read(saved))
+ elif (folder/'story.json').is_file():
+  old=read(folder/'story.json')
+  if 'look' in old:prior=resolve_story(old)
+  elif 'series' in old:prior['series']=old['series']
+ selected=route(look or prior.get('look'),series=prior.get('series',False) if series is None else series)
+ if ROOT==folder or ROOT in folder.parents:raise ValueError('Use a separate project folder')
+ folder.mkdir(parents=True,exist_ok=True)
+ fields={k:selected[k] for k in ('look','method','series','engine','revision')}
+ saved.write_text(json.dumps(fields,indent=2)+'\n',encoding='utf8')
+ return selected
+def load_project(path):
+ data=read(path)
+ saved=path.parent/SELECTION
+ if not saved.is_file() or not isinstance(data,dict):return data
+ expected=resolve_story(read(saved))
+ data.setdefault('look',expected['look'])
+ data.setdefault('series',expected['series'])
+ plan=resolve_story(data)
+ if any(plan[k]!=expected[k] for k in ('look','method','series')):
+  raise ValueError('บทไม่ตรงกับภาพที่เลือก ให้ตรวจบรีฟเดิมก่อน หากผู้เรียนเปลี่ยนภาพให้เลือกใหม่ด้วย select --project')
+ return plan
 def all_sources(install=False):
  for key in SOURCES:
   folder=source(key,install)
@@ -56,13 +109,19 @@ def main():
  parser=argparse.ArgumentParser()
  parser.add_argument('action',choices=['install','check','select'])
  parser.add_argument('look',nargs='?')
- parser.add_argument('--full',action='store_true')
+ parser.add_argument('--project',type=Path,help='Save or resume the choice in an episode folder')
+ parser.add_argument('--series',action=argparse.BooleanOptionalAction,help='Plan a connected series using the selected skill')
+ show=parser.add_mutually_exclusive_group()
+ show.add_argument('--full',action='store_true')
+ show.add_argument('--story',action='store_true',help='Print the original writing guides before pitching')
  a=parser.parse_args()
  if a.action=='select':
-  selected=route(a.look)
+  selected=select_project(a.project.resolve(),a.look,a.series) if a.project else route(a.look,series=bool(a.series))
   print(json.dumps(selected,ensure_ascii=False,indent=2))
-  if a.full:
-   for path in selected['instructions']:
+  if a.full or a.story:
+   for path in selected['story_instructions' if a.story else 'instructions']:
     print('\n---',path,'---\n',Path(path).read_text(encoding='utf8'))
  else:all_sources(a.action=='install')
-if __name__=='__main__':main()
+if __name__=='__main__':
+ try:main()
+ except ValueError as err:raise SystemExit(str(err))

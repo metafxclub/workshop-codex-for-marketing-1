@@ -17,7 +17,10 @@
       "scripts/flatkit.js": "25e2a8eb2f0044a44cdea885d5b20e9fefe13ab06933c5c9825368da089633b1",
       "scripts/personkit.py": "dd9aca4cd2b0f47bc70a5c6068c50b936001bc67b8a676dff56241fb4026822e",
       "scripts/scenekit.py": "a67a34a0eeac9c755a74818552396f788200e5c237ce37996dc923cea99b6a27"
-    }
+    },
+    "story": [
+      "SKILL.md"
+    ]
   },
   "town": {
     "repo": "https://github.com/CocajolaOffical/town-story-engine.git",
@@ -37,7 +40,10 @@
       "bounce/render/blender_render.py": "77a85c97b1ec1a3e00bd2c32dd770f15a306d145fb52e7a5246df171e053a33f",
       "bounce/core/anim.py": "0597fee870019578e4303aa3d9d4e372e271039029b059bcf787966e1da449ef",
       "bounce/run.py": "7eb7c1146a6283a00acac8b287c3c3cf930fcd93b82c086578fcf942548fe734"
-    }
+    },
+    "story": [
+      ".claude/skills/town-story-scripts/SKILL.md"
+    ]
   },
   "cartoon": {
     "repo": "https://github.com/silenveritas/codex-cartoon-3d-short.git",
@@ -53,8 +59,13 @@
       "references/bridge-look.md": "4ddd2c06cfb7deba57b253d489e69197a14ad5864f44e068744d7ac903b494da",
       "templates/starter/index.tsx": "28479d45c9b935ebe65ae022aba551385b759b88756a05a95c4a9f823b726d62",
       "templates/bridge/Bridge.tsx": "4f196f5382eebdfd7486bed145cf1d3962ebaeca62eed6606d94f224cf0c18b9",
-      "templates/bridge/toon.ts": "ed6823daad4cc5cdb88a7215502af545fe621efc18d58ea175f7464cc02fd725"
-    }
+      "templates/bridge/toon.ts": "ed6823daad4cc5cdb88a7215502af545fe621efc18d58ea175f7464cc02fd725",
+      "templates/SCRIPT_example.md": "f8ceb1eeddb64b47b98132be410558bf07ae7a53938807850d616b1605734fee"
+    },
+    "story": [
+      "SKILL.md",
+      "templates/SCRIPT_example.md"
+    ]
   },
   "paper": {
     "repo": "https://github.com/mominbot999/papercut-shorts.git",
@@ -72,7 +83,11 @@
       "engine/engine.js": "243d611c3bea918da8943a46f2b301b306d6789484641b0db71c84b980f1d80c",
       "engine/assets.js": "d567adbb5660d7d5c432d7d895daae57e8f3edaadebdafd7dd328dcac5fda7d0",
       "scripts/render.py": "3cb58a3826621d9c8f408eb4749c4c0fcac94cbcb194d83caf95e38ab6712538"
-    }
+    },
+    "story": [
+      "SKILL.md",
+      "references/story-guide.md"
+    ]
   },
   "ghost": {
     "repo": "https://github.com/KJ-AIML/ghost-shorts-director.git",
@@ -90,7 +105,16 @@
       "references/style-2d-thai-ghost.md": "67fbcd3729a2b00fa0c245b0594b3d5d96409d42166f023d9a9e570b813e76fe",
       "references/series-engine.md": "0a1ecd33fb48bbec3fe28efcc6eee1ce80a8de353decb2cc0d4a801686a66024",
       "references/audio-and-voices.md": "5bd70052e7749d6f25ff31847e9e77a1743a808eefbe6f23ccbfb7b1813da09d"
-    }
+    },
+    "story": [
+      "SKILL.md",
+      "references/story-engine.md"
+    ],
+    "series_story": [
+      "SKILL.md",
+      "references/series-engine.md",
+      "references/story-engine.md"
+    ]
   },
   "shadow": {
     "repo": "https://github.com/BetaVersionHQ/beta-version-silhouette-studio.git",
@@ -109,6 +133,10 @@
       "kit/engine/render_frames.js": "5c6734a1f7afecd8adbff2b18bc07e2b8f84263ec754671f5b7fa913c7a91364",
       "kit/common/build.py": "c23861d346b176025fb808b49737bb54eee5eb2e674281f29462fd6c42d8f5b1",
       "kit/engine/js/core.js": "d46806c05c9a03e47bd019d8d7064571e9bfbd437d8fdf05d17da7f78a2a04e4"
-    }
+    },
+    "story": [
+      "skill/SKILL.md",
+      "kit/references/story.md"
+    ]
   }
 }

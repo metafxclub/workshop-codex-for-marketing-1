@@ -1,14 +1,13 @@
 """Local CLI for the Codex workshop. No server or credentials needed."""
 import argparse,sys
 from pathlib import Path
-from sources import CARDS
+from sources import LOOKS,STORIES,resolve_story,load_project
 from setup import HERE,ROOT,CONFIG,VOICE,read,run
 ASSETS=ROOT/'assets'
-LOOKS={x['look']:x for x in read(ASSETS/'looks.json')}
 BANK=read(VOICE/'voices.json')
 VARIANTS={(r['voice'],r['file']) for r in read(VOICE/'variants.json')}
 URL='https://github.com/metafxclub/workshop-codex-for-marketing-1'
-FIELDS={'title','look','method','lines','fps','seconds','steps'}
+FIELDS={'title','look','method','series','brief','lines','fps','seconds','steps'}
 OPTIONS={
  'mood':'normal calm whisper fear urgent sad laugh horror',
  'action':'listen stand walk open point shock',
@@ -21,10 +20,7 @@ def number(x,lo,hi):
  return type(x) in (float,int) and lo<=x<=hi
 def validate(data):
  require(isinstance(data,dict) and not set(data)-FIELDS,'Unknown project option. This workshop only accepts local OmniVoice scripts.')
- look=data.get('look')
- if str(look).upper() in CARDS:look=data['look']=CARDS[str(look).upper()]
- require(look in LOOKS,'Choose a look from 01 to 10')
- require(data.get('method') in LOOKS[look]['methods'],'Choose one of '+str(LOOKS[look]['methods']))
+ data=resolve_story(data)
  require(isinstance(data.get('title'),str) and data['title'].strip(),'Missing title')
  require(type(data.get('fps')) is int and data['fps'] in [24,25,30],'fps must be 24, 25 or 30')
  require(type(data.get('steps',18)) is int and 12<=data.get('steps',18)<=48,'steps must be 12 through 48')
@@ -54,11 +50,9 @@ def welcome():
  print('[ดูภาพแยกและฟังเสียงครบทุกคน]('+URL+'#readme)')
  for code in ['m08-voice','f02-voice','OmniVoice-Reel']:
   print((VOICE/(code+'.mp3')).as_posix())
- print('อยากทำละครสั้นเรื่องอะไรครับ ลองเรื่องผีไหม หรือมีฉากที่อยากเห็นอยู่แล้ว? เลือกภาพ M1–M6 แล้วลองจับคู่เสียงกันครับ')
+ print('ชอบภาพไหนใน M1–M6 ครับ? เลือกภาพแล้วจะได้วิธีเล่าของภาพนั้นเลย บอกเรื่องที่อยากทำหรือฉากที่นึกไว้ได้ครับ')
 def validate_timeline(path):
- data=read(path)
- data['look']=CARDS.get(str(data['look']).upper(),data['look'])
- return data
+ return resolve_story(load_project(path))
 def main():
  pa=argparse.ArgumentParser()
  pa.add_argument('command',choices=['start','gallery','voices','validate','prepare','speak','render','frames'])
@@ -77,8 +71,8 @@ def main():
   welcome();return
  if not args.story:pa.error('Provide project/story.json')
  story=args.story.resolve()
- data=validate(read(story))
- print('OK',data['title'],len(data['lines']),LOOKS[data['look']]['name'],flush=True)
+ data=validate(load_project(story))
+ print('OK',data['title'],len(data['lines']),LOOKS[data['look']]['name'],STORIES[data['method']]['name'],flush=True)
  if cmd=='validate':return
  if ROOT in story.parents:sys.exit('Copy the example into a separate project folder first.')
  from native import prepare,render_native

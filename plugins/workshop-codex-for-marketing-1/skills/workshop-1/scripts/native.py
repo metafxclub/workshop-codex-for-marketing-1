@@ -2,7 +2,7 @@
 from pathlib import Path
 import os,shutil,subprocess as sp,sys,json,tempfile,re
 from setup import CONFIG,ROOT,HERE,read,run
-from sources import route
+from sources import project_route
 def write(path,data):
  path.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf8')
 def need(file):
@@ -14,7 +14,7 @@ def copy_once(src,dst):
   if src.is_dir():shutil.copytree(src,dst,ignore=shutil.ignore_patterns('node_modules','__pycache__'))
   else:shutil.copyfile(src,dst)
 def prepare(work,data):
- r=route(data['look']);key=r['engine'];root=Path(r['root'])
+ r=project_route(data);key=r['engine'];root=Path(r['root'])
  project=work/'native'/key
  project.mkdir(parents=True,exist_ok=True)
  if key=='motion':
@@ -35,7 +35,7 @@ def prepare(work,data):
   copy_once(root/'examples/demo/plan.json',project/'example-only.json')
  elif key=='ghost':
   copy_once(root/'references/style-2d-thai-ghost.md',project/'direction-guide.md')
- r.update(project=str(project),story=data['title'],voice='OmniVoice')
+ r.update(project=str(project),story=data['title'],brief=data.get('brief'),voice='OmniVoice')
  write(project/'dispatch.json',r)
  print('Read the original skill files now, then author the episode in',project)
  for p in r['instructions']:print(p)
@@ -82,11 +82,14 @@ def render_shadow(root,p,data,work,build,width,cfg):
 def render_native(work,data,preview=False,stills=False):
  cfg=read(CONFIG)
  if not cfg['provider']==data['provider']=='OmniVoice':raise ValueError('OmniVoice required')
- sel=route(data['look']);key=sel['engine'];root=Path(sel['root'])
+ sel=project_route(data);key=sel['engine'];root=Path(sel['root'])
  p=work/'native'/key
  if not (p/'dispatch.json').is_file():prepare(work,data)
  record=read(p/'dispatch.json')
- if any(record[k]!=sel[k] for k in ('look','engine','revision','mode')):raise ValueError('Run prepare for this selection first')
+ if any(record.get(k)!=sel[k] for k in ('look','engine','revision','mode','method','series')):
+  raise ValueError('Run prepare for this selection first and check the native story guides')
+ if record.get('brief')!=data.get('brief') or record.get('story')!=data['title']:
+  raise ValueError('บรีฟหรือชื่อเรื่องเปลี่ยนไป ให้ทบทวนบทและรัน prepare อีกครั้ง')
  width=360 if preview else 1080
  height=width*16//9
  build=Path(tempfile.mkdtemp(prefix='run-',dir=p))

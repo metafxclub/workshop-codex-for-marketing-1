@@ -1,6 +1,6 @@
 # Workshop Codex for Marketing - 1
 
-**อยากให้ใครพูดประโยคแรกของเรื่องคุณ?** เปิดแชต Codex แล้วลองบอกฉากที่คุณนึกถึง เลือกภาพและฟังเสียงก่อนเขียนบท จากนั้นกำกับบทสนทนาและทำคลิปแนวตั้ง 1080 × 1920 บนเครื่องของคุณ
+**เลือกภาพครั้งเดียว ได้วิธีเล่าของภาพนั้นเลย** บอก Codex ว่าอยากเห็นฉากไหน ใครพูดอะไร หรืออยากให้คนดูรู้สึกอย่างไรตอนจบ แล้วลองฟังเสียงตัวละครก่อนทำคลิปแนวตั้ง 1080 × 1920 บนเครื่องของคุณ
 
 ![ตัวอย่างภาพ M1 ถึง M6](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/board.jpg)
 
@@ -26,18 +26,18 @@
 
 ## เลือกภาพแล้วใช้สกิลของชุดนั้น
 
-รุ่น 2.0 ให้ Codex อ่านคำสั่งเต็มจากชุดที่เลือกก่อนเขียนเรื่อง และสร้างชิ้นงานด้วยกระบวนการผลิตของชุดนั้น คลิกชื่อเพื่อดูตัวอย่างภาพ
+รุ่น 2.1 เปิดคู่มือเขียนบทต้นฉบับก่อนเสนอพล็อตและจำตัวเลือกไว้ในงานนั้น ลองพิมพ์ “เลือก M2 อยากให้แม่กับลูกตามหากันในเมืองที่ห้ามเรียกชื่อ ขอจบอบอุ่น” แล้วค่อยปรับบทพูดหรือเปลี่ยนฉากจบได้ ระบบจะคงวิธีเล่าและชุดผลิตเดิมจนกว่าคุณจะขอเปลี่ยนภาพ คลิกชื่อเพื่อดูภาพเต็ม
 
 | ตัวเลือก | ชุดผลิต | สิ่งที่เกิดขึ้นเมื่อเลือก |
 |---|---|---|
-| M1 | [การ์ตูนต้นฉบับ](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/01.jpg) | เลือกตัวละครหน้าตรง FlatKit หรือ [หันข้าง PersonKit](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/03.jpg) แล้วสร้างฉากด้วยชุดเครื่องมือเดิมและ HyperFrames |
-| M2 | [เมืองบล็อก 3D](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/04.jpg) | ใช้ทั้งสกิลเขียนบทและจัดฉากของ Town เลือกนักแสดง ทำแผนแสดงทีละจังหวะ แล้วส่งเข้า Blender เลือกเทปหลอนหรือมุมกล้องวงจรปิดได้ |
-| M3 | [การ์ตูนในฉาก 3D](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/07.jpg) | จัดฉาก ตัวละคร แสง และกล้องในโปรเจกต์ Remotion จากแม่แบบเดิม |
-| M4 | [กระดาษตัด](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/08.jpg) | เขียน story.js แล้วใช้เครื่องมือจัดชั้นกระดาษและเรนเดอร์ของชุดเดิม |
-| M5 | [ผีไทย 2D](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/09.jpg) | ใช้สกิลกำกับเรื่องแบบตอนเดียวหรือซีรีส์ ชุดนี้ไม่มีตัวเรนเดอร์ในตัว ภาพตัวอย่างใช้ฉาก HTML/Canvas ที่เขียนในเครื่องตามบรีฟ |
-| M6 | [ละครเงา](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/10.jpg) | ใช้ตัวประกอบฉาก เส้นเวลา และระบบตัวละครจากสตูดิโอละครเงา |
+| M1 | [การ์ตูนต้นฉบับ](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/01.jpg) | เปิดปม ปูเรื่อง ไต่ระดับ พาไปถึงจุดพีค แล้วทิ้งคำถาม เลือกหน้าตรง FlatKit หรือ [หันข้าง PersonKit](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/03.jpg) สร้างฉากด้วย HyperFrames |
+| M2 | [เมืองบล็อก 3D](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/04.jpg) | เปิดด้วยกฎของเมืองและผลที่เกิดขึ้น ให้ตัวเอกใช้ช่องโหว่พลิกสถานการณ์ ใช้ชุดเขียนบท นักแสดง และการจัดฉากของ Town ใน Blender เลือกเทปหลอนหรือ CCTV ได้ |
+| M3 | [การ์ตูนในฉาก 3D](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/07.jpg) | พาไปดูเหตุเหลือเชื่อแล้วใช้ภาพอธิบายสาเหตุ หรือเล่าตำนานตามฉบับที่เลือก จัดกล้องและตัวละครในฉาก Remotion |
+| M4 | [กระดาษตัด](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/08.jpg) | เล่าที่มาทีละชั้น อธิบายวิธีทำงาน หรือเล่าเรื่องสินค้าจากปัญหาไปสู่หลักฐานจริง ใช้ระบบภาพกระดาษและคิวของชุดเดิม |
+| M5 | [ผีไทย 2D](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/09.jpg) | เปิดด้วยภาพหลอน วางเบาะแส แล้วเฉลยให้ย้อนคิดถึงภาพแรก ถ้าเป็นซีรีส์จะวางตอนจบและเบาะแสข้ามตอนก่อน ชุดนี้กำกับเรื่องและภาพ ใช้ HTML/Canvas ในเครื่องเพื่อเรนเดอร์ |
+| M6 | [ละครเงา](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/10.jpg) | ให้ของชิ้นเดียวเชื่อมบทสนทนาและจุดพลิก จบด้วยประโยคที่ทำให้คนดูเข้าใจของชิ้นนั้นใหม่ สร้างฉากและตัวละครด้วยสตูดิโอละครเงา |
 
-เมนูแสดง 6 ชุด ไม่แยกท่าหันหน้า สีเทป และมุมกล้องเป็นปลั๊กอินใหม่ รหัสเดิม 01–10 ยังอ่านได้ แต่ละงานต้องมีไฟล์ฉากของชุดที่เลือก ถ้าขาดตัวผลิตหรือไฟล์ฉาก ระบบจะบอกสิ่งที่ต้องเตรียมและหยุดก่อนส่งออก ดูชื่อชุด รุ่น และพาธที่ใช้ใน film.engine.json ข้างคลิป
+เมนูแสดง 6 ชุด ไม่แยกท่าหันหน้า สีเทป และมุมกล้องเป็นปลั๊กอินใหม่ รหัสเดิม 01–10 ยังอ่านได้ แต่ละงานต้องมีไฟล์ฉากของชุดที่เลือก ถ้าขาดตัวผลิตหรือไฟล์ฉาก ระบบจะบอกสิ่งที่ต้องเตรียมและหยุดก่อนส่งออก ดูชื่อชุด วิธีเล่า รุ่น และพาธที่ใช้ใน film.engine.json ข้างคลิป
 
 [ลองดูวิธีกำกับแต่ละแบบ](plugins/workshop-codex-for-marketing-1/skills/workshop-1/references/directing.md) · [ดูบทสนทนาสองบรรทัด](plugins/workshop-codex-for-marketing-1/skills/workshop-1/examples/first.json) · [รูปแบบสคริปต์](plugins/workshop-codex-for-marketing-1/skills/workshop-1/references/script.md)
 
@@ -94,6 +94,7 @@ Set-Location "$HOME/.workshop-marketing-1/source"
 $skill = "plugins/workshop-codex-for-marketing-1/skills/workshop-1"
 $project = Join-Path $HOME ("workshop-town-" + [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $project
+python -B -X utf8 "$skill/scripts/sources.py" select M2 --project "$project" --story
 Copy-Item "$skill/examples/town/story.json" "$project/story.json"
 python -B -X utf8 "$skill/scripts/workshop.py" prepare "$project/story.json"
 Copy-Item "$skill/examples/town/plan.json" "$project/native/town/plan.json"
