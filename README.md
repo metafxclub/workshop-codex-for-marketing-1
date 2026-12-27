@@ -1,0 +1,99 @@
+# Workshop Codex for Marketing - 1
+
+**อยากให้ใครพูดประโยคแรกของเรื่องคุณ?** เปิดแชต Codex แล้วลองบอกฉากที่คุณนึกถึง เลือกภาพและฟังเสียงก่อนเขียนบท จากนั้นกำกับบทสนทนาและทำคลิปแนวตั้ง 1080 × 1920 บนเครื่องของคุณ
+
+![ตัวอย่างภาพ 01 ถึง 10](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/board.jpg)
+
+**เริ่มด้วยเสียงคู่** [ฟังคราม](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/m08-voice.mp3) · [ฟังแพร](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/f02-voice.mp3) · [ฟังเสียงรวม](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/OmniVoice-Reel.mp3) · [เปิดภาพขนาดเต็ม](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/board.jpg)
+
+## ติดตั้งผ่านแชต
+
+คัดลอกข้อความนี้ให้ Codex บนคอมพิวเตอร์
+
+```text
+ติดตั้ง https://github.com/metafxclub/workshop-codex-for-marketing-1
+อ่าน README.md และ AGENTS.md แล้วติดตั้งให้ครบ ตรวจ OmniVoice ในเครื่องก่อน ใช้ของเดิมถ้ามี
+เสร็จแล้วแสดงภาพ 10 แบบ เปิดตัวอย่างเสียงครามกับแพร แล้วชวนผมคิดละครสั้นเรื่องแรก
+```
+
+การติดตั้งครั้งแรกใช้เน็ตสำหรับแพ็กเกจและโมเดลที่ยังไม่มี โมเดลมีขนาดประมาณ 3.27 GB ควรเตรียมพื้นที่ว่างสำหรับแพ็กเกจและไฟล์งานด้วย ใช้เสียง **OmniVoice ในเครื่องเท่านั้น** หลังติดตั้งครบแล้วสคริปต์สร้างเสียงและภาพทำงานในเครื่อง การสนทนาใน Codex เป็นอีกส่วนหนึ่ง
+
+> [ผู้พัฒนา OmniVoice ระบุว่าโมเดลที่ฝึกแล้วใช้ CC BY-NC](https://huggingface.co/k2-fsa/OmniVoice#license) ควรตรวจสิทธิ์ก่อนใช้กับคอร์สที่เก็บเงิน โฆษณา หรืองานเชิงพาณิชย์
+
+เปิดแชตใหม่แล้วเรียก `$workshop-1` หรือเริ่มด้วยไอเดียนี้
+
+> $workshop-1 อยากทำเรื่องผีหนึ่งนาทีในห้องเช่า มีคนส่งกุญแจมาให้ทุกคืน ช่วยเลือกภาพสองแบบให้ดูก่อน แล้วให้ลองฟังคนที่จะมาเล่นเป็นเจ้าของห้องกับผู้เช่า
+
+## เลือกจาก 10 ภาพ 6 กลุ่ม และ 7 วิธีเล่า
+
+กดชื่อเพื่อดูภาพแยก ภาพเหล่านี้เป็นตัวอย่างจากงานกำกับและฉากตัวอย่างของเวิร์กช็อป ฉากเริ่มต้นใช้ตัวละครและองค์ประกอบที่แก้ไขได้ เมื่อต้องการสถานที่หรือตัวละครเฉพาะเรื่อง ให้ Codex ปรับฉากจากบทของคุณ
+
+| ภาพ | จุดเด่น | วิธีเล่า |
+|---|---|---|
+| [01 · ต้นฉบับ](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/01.jpg) | ประตูหมายเลข 13 ค่อย ๆ เปิดให้เห็นสิ่งที่ซ่อนอยู่ | เล่าห้าช่วงแล้วทิ้งปม |
+| [02 · FlatKit](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/02.jpg) | ตัวละครหน้าตรง สีหน้าเปลี่ยนตามบทพูด | เล่าห้าช่วงแล้วทิ้งปม |
+| [03 · PersonKit](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/03.jpg) | หันข้าง เล่าเรื่องด้วยท่าทางและระยะห่าง | เล่าห้าช่วงแล้วทิ้งปม |
+| [04 · เมืองบล็อก 3D](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/04.jpg) | ตามตัวละครไปพบกฎประหลาดของเมือง | เมืองที่กฎกำหนดชีวิต |
+| [05 · เทปหลอน](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/05.jpg) | ภาพจากเทปเก่าที่มีรายละเอียดผิดปกติ | เมืองที่กฎกำหนดชีวิต |
+| [06 · กล้องวงจรปิด](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/06.jpg) | กล้องมุมสูงจับสิ่งที่ตัวละครมองไม่เห็น | เมืองที่กฎกำหนดชีวิต |
+| [07 · การ์ตูน 3D](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/07.jpg) | ตัวละครการ์ตูนในฉากสามมิติ อธิบายเรื่องเหลือเชื่อ | เหตุจริงเหลือเชื่อสู่คำอธิบาย |
+| [08 · กระดาษตัด](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/08.jpg) | เล่านิทานผ่านภาพซ้อนชั้นและของที่ส่งต่อกัน | นิทานจากคำถามสู่สิ่งที่ส่งต่อได้ |
+| [09 · ผีไทย 2D](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/09.jpg) | เงาหลังหน้าต่าง ใช้ได้ทั้งตอนเดียวและซีรีส์ | ผีไทยตอนเดียวจบ หรือ ซีรีส์ผีที่ตอนจบเปลี่ยนตอนแรก |
+| [10 · ละครเงา](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/10.jpg) | คนสองคน ของหนึ่งชิ้น และคำตอบที่คาดไม่ถึง | บทสนทนาผูกกับของชิ้นเดียว |
+
+[ลองดูวิธีกำกับแต่ละแบบ](plugins/workshop-codex-for-marketing-1/skills/workshop-1/references/directing.md) · [ดูบทสนทนาสองบรรทัด](plugins/workshop-codex-for-marketing-1/skills/workshop-1/examples/first.json) · [รูปแบบสคริปต์](plugins/workshop-codex-for-marketing-1/skills/workshop-1/references/script.md)
+
+## ฟังตัวละครไทย 19 เสียง
+
+เลือกชื่อเพื่อฟัง MP3 ถ้าหน้า GitHub ไม่เล่นเสียง ให้ใช้ปุ่มดาวน์โหลดหรือให้ Codex เปิดไฟล์จากเครื่องหลังติดตั้ง
+
+| เสียงผู้ชาย | บทที่เหมาะ | เสียงผู้หญิง | บทที่เหมาะ |
+|---|---|---|---|
+| [ปั้น · m01](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/m01-voice.mp3) | เด็กช่างสงสัย | [ขิม · f01](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/f01-voice.mp3) | เด็กหญิงนักประดิษฐ์ |
+| [โอม · m02](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/m02-voice.mp3) | ชายหนุ่มพากย์กีฬา | [แพร · f02](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/f02-voice.mp3) | หญิงสาวเสียงเย็น |
+| [เขต · m03](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/m03-voice.mp3) | ชายวัยทำงานอ่านข่าว | [จูน · f03](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/f03-voice.mp3) | หญิงวัยผู้ใหญ่คุยพอดแคสต์ |
+| [ลุงมั่น · m04](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/m04-voice.mp3) | ชายสูงวัยเล่าเรื่องผี | [พิม · f04](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/f04-voice.mp3) | หญิงวัยกลางคนเสียงชัด |
+| [ต้น · m05](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/m05-voice.mp3) | เสียงเล่าสารคดี | [ยายบัว · f05](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/f05-voice.mp3) | หญิงสูงวัยเสียงอ่อนโยน |
+| [อุ่น · m06](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/m06-voice.mp3) | ชายหนุ่มเสียงนุ่มอบอุ่น | [เดือน · f06](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/f06-voice.mp3) | หญิงเสียงลึกเย็น |
+| [นที · m07](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/m07-voice.mp3) | ชายหนุ่มเสียงทุ้มมั่นใจ | [ริน · f07](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/f07-voice.mp3) | หญิงเสียงใส · เล่าเรื่องลึกลับ |
+| [คราม · m08](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/m08-voice.mp3) | ชายทุ้มลึก · เวรดึก | [วาด · f08](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/f08-voice.mp3) | หญิงนุ่มชัด · สารคดีประวัติศาสตร์ |
+| [ภู · m09](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/m09-voice.mp3) | ชายสุขุม · สารคดีธรรมชาติ | [พลอย · f09](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/f09-voice.mp3) | หญิงสดใส · บทสนทนา |
+| [นนท์ · m10](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/m10-voice.mp3) | ชายหนุ่ม · ละครชีวิต |  |  |
+
+**ตัวอย่างสถานการณ์** [เรื่องผี](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/01-ghost.mp3) · [ละคร](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/02-drama.mp3) · [สารคดี 1](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/03-doc.mp3) · [กลางคืน](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/04-night.mp3) · [สารคดี 2](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/05-doc.mp3) · [คดีลึกลับ](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/06-case.mp3) · [ครอบครัว](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/07-family.mp3)
+
+**เสียงต้นแบบอีก 5 ตัวเลือก** [a01 อัตโนมัติ](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/a01.flac) · [a02 ชายหนุ่ม](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/a02.flac) · [a03 หญิงวัยทำงาน](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/a03.flac) · [a04 ชายสูงวัย](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/a04.flac) · [a05 หญิงกระซิบ](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/f02-whisper.flac)
+
+[คลังอ้างอิงเสียง](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/voices.json) มี 45 เทคสำหรับตัวละครหลัก และเสียงต้นแบบ 5 รายการ มีไฟล์ที่ใช้ร่วมกัน 1 ไฟล์ เพิ่ม[เทคทางเลือกอีก 60 เทค](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/variants.json) รวมไฟล์ FLAC ที่ไม่ซ้ำ 109 ไฟล์ ใช้เป็นเสียงอ้างอิงพร้อมข้อความสำหรับสร้างบทใหม่ ทุกคนใช้โมเดลหลักร่วมกัน เทคกระซิบและกลัวแยกมีเฉพาะบางตัวละคร
+
+## สำหรับ Codex ที่ได้รับคำสั่งให้ติดตั้ง
+
+อ่าน [ขั้นตอนติดตั้งและเปิดเวิร์กช็อป](AGENTS.md) แล้วทำให้ครบในแชตเดียว เก็บโฟลเดอร์รีโปไว้ถาวร ใช้ Python 3.11 หรือ 3.12 และ venv เครื่อง Windows ที่ยังไม่มี Python ใช้ Install.ps1 เพื่อตรวจหาและติดตั้งด้วย uv หรือ WinGet เมื่อมีเครื่องมือดังกล่าว
+
+```powershell
+git clone https://github.com/metafxclub/workshop-codex-for-marketing-1.git "$HOME/.workshop-marketing-1/source"
+Set-Location "$HOME/.workshop-marketing-1/source"
+.\Install.ps1
+```
+
+เมื่อมี Python ที่รองรับแล้ว ใช้ `python -B -X utf8 install.py` จากรากรีโปบน Windows หรือ `python3.12 -B -X utf8 install.py` บน macOS/Linux การใช้เบราว์เซอร์บน Linux ต้องมีไลบรารีระบบของ Chromium
+
+- ตัวติดตั้งตรวจสภาพแวดล้อมปัจจุบัน ตำแหน่งที่บันทึกไว้ และโฟลเดอร์โมเดลที่พบบ่อย หากมี OmniVoice ในตำแหน่งพิเศษ ใช้ `python install.py --python "<พาธ Python ของ OmniVoice>" --model "<โฟลเดอร์โมเดล>"` หรือกำหนด `OMNIVOICE_PYTHON` และ `OMNIVOICE_MODEL` ก่อนติดตั้ง
+- หากยังไม่มีรุ่นที่ใช้ได้ ระบบจะสร้างสภาพแวดล้อมแยกใน `~/.workshop-marketing-1` รองรับ CPU ใช้ Chrome หรือ Edge ในเครื่อง หรือดาวน์โหลด Chromium เมื่อไม่มี ตรวจความพร้อมภายหลังด้วย `python install.py --check`
+- เมื่อใช้ Codex CLI ที่รองรับปลั๊กอิน ตัวติดตั้งลงทะเบียน `workshop-codex-for-marketing-1@metafxclub-workshops` และตรวจสถานะ ถ้าไม่มีคำสั่งปลั๊กอินจะติดตั้งเป็นสกิลเดียวใน `~/.agents/skills/workshop-1` แทน ถ้ารายการยังไม่ปรากฏให้เริ่มแชตใหม่
+- ในแชตติดตั้งให้อ่าน [SKILL.md](plugins/workshop-codex-for-marketing-1/skills/workshop-1/SKILL.md) และแสดงภาพรวมพร้อมตัวอย่างเสียงก่อนถามเรื่องทันที ชุดนี้ให้คุยกับ Codex โดยตรง ไม่ต้องเปิดแพลตฟอร์มอื่น
+
+### ลองเรนเดอร์จากไฟล์
+
+บน Windows หลังติดตั้งเสร็จ ลองรันจากรากรีโปในโฟลเดอร์งานที่ยังว่าง
+
+```powershell
+$skill = "plugins/workshop-codex-for-marketing-1/skills/workshop-1"
+New-Item -ItemType Directory -Path "$HOME/workshop-first-story"
+Copy-Item "$skill/examples/first.json" "$HOME/workshop-first-story/story.json"
+python -B -X utf8 "$skill/scripts/workshop.py" render "$HOME/workshop-first-story/story.json"
+```
+
+ได้ `film.mp4` พร้อมซับในภาพ เสียง `voices.wav` ไฟล์ `dialogue.srt` และคิวเวลา `timeline.json` อยู่ข้างบท สามารถใช้ `--preview` เพื่อทดลองขนาดเล็กก่อนทำไฟล์จริง
+
+[ประกาศสิทธิ์ของส่วนประกอบ](THIRD_PARTY_NOTICES.md)

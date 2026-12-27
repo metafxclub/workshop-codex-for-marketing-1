@@ -1,0 +1,25 @@
+{
+  "title": "เสียงหลังประตู",
+  "look": "02",
+  "method": "S",
+  "fps": 24,
+  "steps": 16,
+  "lines": [
+    {
+      "voice": "m08",
+      "text": "แพร ได้ยินอะไรไหม",
+      "mood": "horror",
+      "action": "listen",
+      "prop": "door",
+      "pause": 0.26
+    },
+    {
+      "voice": "f02",
+      "text": "พี่คราม อย่าเปิดประตูนะ",
+      "mood": "whisper",
+      "action": "shock",
+      "prop": "door",
+      "pause": 0.85
+    }
+  ]
+}

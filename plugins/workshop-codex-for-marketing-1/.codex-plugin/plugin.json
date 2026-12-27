@@ -1,0 +1,22 @@
+{
+  "name": "workshop-codex-for-marketing-1",
+  "version": "1.0.0",
+  "description": "เวิร์กช็อปละครสั้นภาษาไทย เลือกภาพ เลือกเสียง OmniVoice เขียนบทและเรนเดอร์ในเครื่องผ่าน Codex",
+  "author": {
+    "name": "Metafxclub"
+  },
+  "skills": "./skills/",
+  "homepage": "https://github.com/metafxclub/workshop-codex-for-marketing-1",
+  "interface": {
+    "displayName": "Workshop Codex for Marketing - 1",
+    "shortDescription": "กำกับละครสั้นของคุณผ่านแชต ตั้งแต่ไอเดียจนได้คลิป",
+    "longDescription": "เลือกจาก 10 ตัวอย่างภาพและ 19 ตัวละครไทย วางโครงเรื่อง ปรับอารมณ์และประโยค แล้วสร้างคลิปด้วยเสียง OmniVoice ในเครื่อง",
+    "category": "Productivity",
+    "brandColor": "#E46234",
+    "defaultPrompt": [
+      "เริ่มเวิร์กช็อป แสดงภาพตัวอย่างและเสียงให้ฉันเลือก",
+      "ช่วยฉันทำละครสั้นแนวผีไทยหนึ่งนาที",
+      "เปิดตัวอย่างเสียงครามกับแพรแล้วช่วยฉันคิดเรื่อง"
+    ]
+  }
+}
