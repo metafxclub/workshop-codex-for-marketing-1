@@ -1,6 +1,6 @@
 {
   "name": "workshop-codex-for-marketing-1",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "เวิร์กช็อปละครสั้นภาษาไทย เลือกภาพ เลือกเสียง OmniVoice เขียนบทและเรนเดอร์ในเครื่องผ่าน Codex",
   "author": {
     "name": "Metafxclub"
@@ -10,7 +10,7 @@
   "interface": {
     "displayName": "Workshop Codex for Marketing - 1",
     "shortDescription": "กำกับละครสั้นของคุณผ่านแชต ตั้งแต่ไอเดียจนได้คลิป",
-    "longDescription": "เลือกจาก 10 ตัวอย่างภาพและ 19 ตัวละครไทย วางโครงเรื่อง ปรับอารมณ์และประโยค แล้วสร้างคลิปด้วยเสียง OmniVoice ในเครื่อง",
+    "longDescription": "เลือกภาพจาก 6 ชุด กำกับเรื่องด้วยสกิลเฉพาะทางและตัวเรนเดอร์ของแต่ละชุด พร้อมเสียง OmniVoice ภาษาไทย 19 ตัวละคร",
     "category": "Productivity",
     "brandColor": "#E46234",
     "defaultPrompt": [

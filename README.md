@@ -2,7 +2,7 @@
 
 **อยากให้ใครพูดประโยคแรกของเรื่องคุณ?** เปิดแชต Codex แล้วลองบอกฉากที่คุณนึกถึง เลือกภาพและฟังเสียงก่อนเขียนบท จากนั้นกำกับบทสนทนาและทำคลิปแนวตั้ง 1080 × 1920 บนเครื่องของคุณ
 
-![ตัวอย่างภาพ 01 ถึง 10](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/board.jpg)
+![ตัวอย่างภาพ M1 ถึง M6](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/board.jpg)
 
 **เริ่มด้วยเสียงคู่** [ฟังคราม](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/m08-voice.mp3) · [ฟังแพร](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/f02-voice.mp3) · [ฟังเสียงรวม](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/voices/OmniVoice-Reel.mp3) · [เปิดภาพขนาดเต็ม](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/board.jpg)
 
@@ -13,7 +13,7 @@
 ```text
 ติดตั้ง https://github.com/metafxclub/workshop-codex-for-marketing-1
 อ่าน README.md และ AGENTS.md แล้วติดตั้งให้ครบ ตรวจ OmniVoice ในเครื่องก่อน ใช้ของเดิมถ้ามี
-เสร็จแล้วแสดงภาพ 10 แบบ เปิดตัวอย่างเสียงครามกับแพร แล้วชวนผมคิดละครสั้นเรื่องแรก
+เสร็จแล้วแสดงภาพ 6 ชุด เปิดตัวอย่างเสียงครามกับแพร แล้วชวนผมคิดละครสั้นเรื่องแรก
 ```
 
 การติดตั้งครั้งแรกใช้เน็ตสำหรับแพ็กเกจและโมเดลที่ยังไม่มี โมเดลมีขนาดประมาณ 3.27 GB ควรเตรียมพื้นที่ว่างสำหรับแพ็กเกจและไฟล์งานด้วย ใช้เสียง **OmniVoice ในเครื่องเท่านั้น** หลังติดตั้งครบแล้วสคริปต์สร้างเสียงและภาพทำงานในเครื่อง การสนทนาใน Codex เป็นอีกส่วนหนึ่ง
@@ -24,22 +24,20 @@
 
 > $workshop-1 อยากทำเรื่องผีหนึ่งนาทีในห้องเช่า มีคนส่งกุญแจมาให้ทุกคืน ช่วยเลือกภาพสองแบบให้ดูก่อน แล้วให้ลองฟังคนที่จะมาเล่นเป็นเจ้าของห้องกับผู้เช่า
 
-## เลือกจาก 10 ภาพ 6 กลุ่ม และ 7 วิธีเล่า
+## เลือกภาพแล้วใช้สกิลของชุดนั้น
 
-กดชื่อเพื่อดูภาพแยก ภาพเหล่านี้เป็นตัวอย่างจากงานกำกับและฉากตัวอย่างของเวิร์กช็อป ฉากเริ่มต้นใช้ตัวละครและองค์ประกอบที่แก้ไขได้ เมื่อต้องการสถานที่หรือตัวละครเฉพาะเรื่อง ให้ Codex ปรับฉากจากบทของคุณ
+รุ่น 2.0 ให้ Codex อ่านคำสั่งเต็มจากชุดที่เลือกก่อนเขียนเรื่อง และสร้างชิ้นงานด้วยกระบวนการผลิตของชุดนั้น คลิกชื่อเพื่อดูตัวอย่างภาพ
 
-| ภาพ | จุดเด่น | วิธีเล่า |
+| ตัวเลือก | ชุดผลิต | สิ่งที่เกิดขึ้นเมื่อเลือก |
 |---|---|---|
-| [01 · ต้นฉบับ](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/01.jpg) | ประตูหมายเลข 13 ค่อย ๆ เปิดให้เห็นสิ่งที่ซ่อนอยู่ | เล่าห้าช่วงแล้วทิ้งปม |
-| [02 · FlatKit](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/02.jpg) | ตัวละครหน้าตรง สีหน้าเปลี่ยนตามบทพูด | เล่าห้าช่วงแล้วทิ้งปม |
-| [03 · PersonKit](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/03.jpg) | หันข้าง เล่าเรื่องด้วยท่าทางและระยะห่าง | เล่าห้าช่วงแล้วทิ้งปม |
-| [04 · เมืองบล็อก 3D](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/04.jpg) | ตามตัวละครไปพบกฎประหลาดของเมือง | เมืองที่กฎกำหนดชีวิต |
-| [05 · เทปหลอน](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/05.jpg) | ภาพจากเทปเก่าที่มีรายละเอียดผิดปกติ | เมืองที่กฎกำหนดชีวิต |
-| [06 · กล้องวงจรปิด](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/06.jpg) | กล้องมุมสูงจับสิ่งที่ตัวละครมองไม่เห็น | เมืองที่กฎกำหนดชีวิต |
-| [07 · การ์ตูน 3D](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/07.jpg) | ตัวละครการ์ตูนในฉากสามมิติ อธิบายเรื่องเหลือเชื่อ | เหตุจริงเหลือเชื่อสู่คำอธิบาย |
-| [08 · กระดาษตัด](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/08.jpg) | เล่านิทานผ่านภาพซ้อนชั้นและของที่ส่งต่อกัน | นิทานจากคำถามสู่สิ่งที่ส่งต่อได้ |
-| [09 · ผีไทย 2D](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/09.jpg) | เงาหลังหน้าต่าง ใช้ได้ทั้งตอนเดียวและซีรีส์ | ผีไทยตอนเดียวจบ หรือ ซีรีส์ผีที่ตอนจบเปลี่ยนตอนแรก |
-| [10 · ละครเงา](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/10.jpg) | คนสองคน ของหนึ่งชิ้น และคำตอบที่คาดไม่ถึง | บทสนทนาผูกกับของชิ้นเดียว |
+| M1 | [การ์ตูนต้นฉบับ](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/01.jpg) | เลือกตัวละครหน้าตรง FlatKit หรือ [หันข้าง PersonKit](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/03.jpg) แล้วสร้างฉากด้วยชุดเครื่องมือเดิมและ HyperFrames |
+| M2 | [เมืองบล็อก 3D](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/04.jpg) | ใช้ทั้งสกิลเขียนบทและจัดฉากของ Town เลือกนักแสดง ทำแผนแสดงทีละจังหวะ แล้วส่งเข้า Blender เลือกเทปหลอนหรือมุมกล้องวงจรปิดได้ |
+| M3 | [การ์ตูนในฉาก 3D](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/07.jpg) | จัดฉาก ตัวละคร แสง และกล้องในโปรเจกต์ Remotion จากแม่แบบเดิม |
+| M4 | [กระดาษตัด](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/08.jpg) | เขียน story.js แล้วใช้เครื่องมือจัดชั้นกระดาษและเรนเดอร์ของชุดเดิม |
+| M5 | [ผีไทย 2D](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/09.jpg) | ใช้สกิลกำกับเรื่องแบบตอนเดียวหรือซีรีส์ ชุดนี้ไม่มีตัวเรนเดอร์ในตัว ภาพตัวอย่างใช้ฉาก HTML/Canvas ที่เขียนในเครื่องตามบรีฟ |
+| M6 | [ละครเงา](plugins/workshop-codex-for-marketing-1/skills/workshop-1/assets/gallery/10.jpg) | ใช้ตัวประกอบฉาก เส้นเวลา และระบบตัวละครจากสตูดิโอละครเงา |
+
+เมนูแสดง 6 ชุด ไม่แยกท่าหันหน้า สีเทป และมุมกล้องเป็นปลั๊กอินใหม่ รหัสเดิม 01–10 ยังอ่านได้ แต่ละงานต้องมีไฟล์ฉากของชุดที่เลือก ถ้าขาดตัวผลิตหรือไฟล์ฉาก ระบบจะบอกสิ่งที่ต้องเตรียมและหยุดก่อนส่งออก ดูชื่อชุด รุ่น และพาธที่ใช้ใน film.engine.json ข้างคลิป
 
 [ลองดูวิธีกำกับแต่ละแบบ](plugins/workshop-codex-for-marketing-1/skills/workshop-1/references/directing.md) · [ดูบทสนทนาสองบรรทัด](plugins/workshop-codex-for-marketing-1/skills/workshop-1/examples/first.json) · [รูปแบบสคริปต์](plugins/workshop-codex-for-marketing-1/skills/workshop-1/references/script.md)
 
@@ -78,22 +76,30 @@ Set-Location "$HOME/.workshop-marketing-1/source"
 
 เมื่อมี Python ที่รองรับแล้ว ใช้ `python -B -X utf8 install.py` จากรากรีโปบน Windows หรือ `python3.12 -B -X utf8 install.py` บน macOS/Linux การใช้เบราว์เซอร์บน Linux ต้องมีไลบรารีระบบของ Chromium
 
+- ต้องมี Git สำหรับติดตั้ง 6 โมดูลต้นฉบับที่ล็อกรุ่นไว้ใน ~/.workshop-marketing-1/engines ใช้ Node.js พร้อม npm สำหรับ M1, M3 และ M6 ติดตั้งไลบรารีของชุดที่เลือกเมื่อเริ่มใช้งาน บน Windows x64 ระบบหา Blender เดิมก่อน หากไม่มีจะติดตั้งรุ่นพกพาให้ M2 บนระบบอื่นให้เตรียม Blender และกำหนด WORKSHOP_BLENDER เมื่อจำเป็น
 - ตัวติดตั้งตรวจสภาพแวดล้อมปัจจุบัน ตำแหน่งที่บันทึกไว้ และโฟลเดอร์โมเดลที่พบบ่อย หากมี OmniVoice ในตำแหน่งพิเศษ ใช้ `python install.py --python "<พาธ Python ของ OmniVoice>" --model "<โฟลเดอร์โมเดล>"` หรือกำหนด `OMNIVOICE_PYTHON` และ `OMNIVOICE_MODEL` ก่อนติดตั้ง
 - หากยังไม่มีรุ่นที่ใช้ได้ ระบบจะสร้างสภาพแวดล้อมแยกใน `~/.workshop-marketing-1` รองรับ CPU ใช้ Chrome หรือ Edge ในเครื่อง หรือดาวน์โหลด Chromium เมื่อไม่มี ตรวจความพร้อมภายหลังด้วย `python install.py --check`
 - เมื่อใช้ Codex CLI ที่รองรับปลั๊กอิน ตัวติดตั้งลงทะเบียน `workshop-codex-for-marketing-1@metafxclub-workshops` และตรวจสถานะ ถ้าไม่มีคำสั่งปลั๊กอินจะติดตั้งเป็นสกิลเดียวใน `~/.agents/skills/workshop-1` แทน ถ้ารายการยังไม่ปรากฏให้เริ่มแชตใหม่
 - ในแชตติดตั้งให้อ่าน [SKILL.md](plugins/workshop-codex-for-marketing-1/skills/workshop-1/SKILL.md) และแสดงภาพรวมพร้อมตัวอย่างเสียงก่อนถามเรื่องทันที ชุดนี้ให้คุยกับ Codex โดยตรง ไม่ต้องเปิดแพลตฟอร์มอื่น
 
-### ลองเรนเดอร์จากไฟล์
+### อัปเดตจากรุ่น 1
 
-บน Windows หลังติดตั้งเสร็จ ลองรันจากรากรีโปในโฟลเดอร์งานที่ยังว่าง
+บอก Codex ว่า “อัปเดต Workshop Codex for Marketing - 1 จาก GitHub เป็นรุ่น 2 แล้วเปิดเมนูใหม่” ให้อัปเดตจากโฟลเดอร์เดิมด้วย git pull --ff-only เมื่อไม่มีงานค้าง จากนั้นรัน install.py อีกครั้ง ระบบใช้ OmniVoice เดิมและเก็บไฟล์งานเดิมไว้ เปิดแชตใหม่เพื่อให้ Codex โหลดสกิลล่าสุด
+
+### ทดลอง M2 จากบทและแผนที่จัดฉากไว้แล้ว
+
+บน Windows หลังติดตั้งเสร็จ ใช้ PowerShell ในโฟลเดอร์รีโป
 
 ```powershell
 $skill = "plugins/workshop-codex-for-marketing-1/skills/workshop-1"
-New-Item -ItemType Directory -Path "$HOME/workshop-first-story"
-Copy-Item "$skill/examples/first.json" "$HOME/workshop-first-story/story.json"
-python -B -X utf8 "$skill/scripts/workshop.py" render "$HOME/workshop-first-story/story.json"
+$project = Join-Path $HOME ("workshop-town-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $project
+Copy-Item "$skill/examples/town/story.json" "$project/story.json"
+python -B -X utf8 "$skill/scripts/workshop.py" prepare "$project/story.json"
+Copy-Item "$skill/examples/town/plan.json" "$project/native/town/plan.json"
+python -B -X utf8 "$skill/scripts/workshop.py" render "$project/story.json" --preview
 ```
 
-ได้ `film.mp4` พร้อมซับในภาพ เสียง `voices.wav` ไฟล์ `dialogue.srt` และคิวเวลา `timeline.json` อยู่ข้างบท สามารถใช้ `--preview` เพื่อทดลองขนาดเล็กก่อนทำไฟล์จริง
+สำหรับงานใหม่ ให้บอก Codex เลือกภาพ วางบท และเขียนฉากตาม [คู่มือส่งต่องาน](plugins/workshop-codex-for-marketing-1/skills/workshop-1/references/directing.md) ก่อนเรนเดอร์ การเขียนบทใหม่ต้องปรับแผนให้ตรงกับเสียง โหมด preview ให้ไฟล์ 360 × 640 เมื่อสั่งผลิตจริงจะได้ film.mp4 ขนาด 1080 × 1920 พร้อม voices.wav, dialogue.srt และ timeline.json
 
-[ประกาศสิทธิ์ของส่วนประกอบ](THIRD_PARTY_NOTICES.md)
+[ประกาศสิทธิ์และที่มา](THIRD_PARTY_NOTICES.md)

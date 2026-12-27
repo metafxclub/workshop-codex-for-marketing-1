@@ -1,0 +1,116 @@
+{
+  "cast": {
+    "kram": "remy",
+    "prae": "mia"
+  },
+  "beats": [
+    {
+      "text": "แพร ได้ยินอะไรไหม",
+      "set": "doctor_office",
+      "place": {
+        "kram": [
+          0,
+          -2.06,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "kram",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "kram",
+          "do": "run",
+          "to": [
+            0,
+            1.8
+          ],
+          "at": 0,
+          "stop": true
+        },
+        {
+          "who": "kram",
+          "do": "look",
+          "turn": 32,
+          "nod": -8,
+          "at": 0.86
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "look": "hall_night",
+      "shots": [
+        {
+          "at": 0,
+          "on": "kram",
+          "size": "medium",
+          "az": 8,
+          "follow": true
+        },
+        {
+          "at": 0.95,
+          "on": "kram",
+          "size": "close",
+          "az": -15
+        }
+      ]
+    },
+    {
+      "text": "พี่คราม อย่าเปิดประตูนะ",
+      "set": "doctor_office",
+      "place": {
+        "prae": [
+          0,
+          1,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "prae",
+          "do": "face",
+          "face": "terror",
+          "at": 0
+        },
+        {
+          "who": "prae",
+          "do": "shock",
+          "at": 0.3
+        },
+        {
+          "who": "prae",
+          "do": "point",
+          "xy": [
+            -3,
+            4
+          ],
+          "at": 1.16
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "look": "hall_night",
+      "shots": [
+        {
+          "at": 0,
+          "on": "prae",
+          "size": "close",
+          "az": 8
+        },
+        {
+          "at": 1.25,
+          "on": "prae",
+          "size": "medium",
+          "az": -16
+        }
+      ]
+    }
+  ]
+}

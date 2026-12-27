@@ -1,19 +1,26 @@
 [
   {
     "look": "01",
-    "name": "ต้นฉบับ",
+    "name": "ต้นฉบับ · FlatKit",
     "methods": [
       "S"
     ],
-    "description": "ประตูหมายเลข 13 ค่อย ๆ เปิดให้เห็นสิ่งที่ซ่อนอยู่"
+    "description": "สร้างตัวละครหน้าตรงและฉากด้วยชุดเครื่องมือต้นฉบับ",
+    "engine": "motion",
+    "mode": "flatkit",
+    "entry": "scripts/setup_workspace.py"
   },
   {
     "look": "02",
-    "name": "FlatKit",
+    "name": "FlatKit (รหัสเดิม)",
     "methods": [
       "S"
     ],
-    "description": "ตัวละครหน้าตรง สีหน้าเปลี่ยนตามบทพูด"
+    "description": "ตัวละครหน้าตรง สีหน้าเปลี่ยนตามบทพูด",
+    "engine": "motion",
+    "mode": "flatkit",
+    "entry": "scripts/setup_workspace.py",
+    "alias": "01"
   },
   {
     "look": "03",
@@ -21,7 +28,10 @@
     "methods": [
       "S"
     ],
-    "description": "หันข้าง เล่าเรื่องด้วยท่าทางและระยะห่าง"
+    "description": "หันข้าง เล่าเรื่องด้วยท่าทางและระยะห่าง",
+    "engine": "motion",
+    "mode": "personkit",
+    "entry": "scripts/setup_workspace.py"
   },
   {
     "look": "04",
@@ -29,7 +39,10 @@
     "methods": [
       "T"
     ],
-    "description": "ตามตัวละครไปพบกฎประหลาดของเมือง"
+    "description": "ตามตัวละครไปพบกฎประหลาดของเมือง",
+    "engine": "town",
+    "mode": "standard",
+    "entry": "bounce/tools/plan_story.py"
   },
   {
     "look": "05",
@@ -37,7 +50,10 @@
     "methods": [
       "T"
     ],
-    "description": "ภาพจากเทปเก่าที่มีรายละเอียดผิดปกติ"
+    "description": "ภาพจากเทปเก่าที่มีรายละเอียดผิดปกติ",
+    "engine": "town",
+    "mode": "tape",
+    "entry": "bounce/tools/plan_story.py"
   },
   {
     "look": "06",
@@ -45,7 +61,10 @@
     "methods": [
       "T"
     ],
-    "description": "กล้องมุมสูงจับสิ่งที่ตัวละครมองไม่เห็น"
+    "description": "กล้องมุมสูงจากฉาก Town เดียวกัน",
+    "engine": "town",
+    "mode": "cctv",
+    "entry": "bounce/tools/plan_story.py"
   },
   {
     "look": "07",
@@ -53,7 +72,10 @@
     "methods": [
       "R4"
     ],
-    "description": "ตัวละครการ์ตูนในฉากสามมิติ อธิบายเรื่องเหลือเชื่อ"
+    "description": "ตัวละครการ์ตูนในฉากสามมิติ อธิบายเรื่องเหลือเชื่อ",
+    "engine": "cartoon",
+    "mode": "remotion",
+    "entry": "templates/starter/index.tsx"
   },
   {
     "look": "08",
@@ -61,7 +83,10 @@
     "methods": [
       "R6"
     ],
-    "description": "เล่านิทานผ่านภาพซ้อนชั้นและของที่ส่งต่อกัน"
+    "description": "เล่านิทานผ่านภาพซ้อนชั้นและของที่ส่งต่อกัน",
+    "engine": "paper",
+    "mode": "cutout",
+    "entry": "scripts/render.py"
   },
   {
     "look": "09",
@@ -70,7 +95,10 @@
       "G",
       "GS"
     ],
-    "description": "เงาหลังหน้าต่าง ใช้ได้ทั้งตอนเดียวและซีรีส์"
+    "description": "เงาหลังหน้าต่าง ใช้ได้ทั้งตอนเดียวและซีรีส์",
+    "engine": "ghost",
+    "mode": "direction",
+    "entry": "references/style-2d-thai-ghost.md"
   },
   {
     "look": "10",
@@ -78,6 +106,9 @@
     "methods": [
       "R1"
     ],
-    "description": "คนสองคน ของหนึ่งชิ้น และคำตอบที่คาดไม่ถึง"
+    "description": "คนสองคน ของหนึ่งชิ้น และคำตอบที่คาดไม่ถึง",
+    "engine": "shadow",
+    "mode": "short",
+    "entry": "kit/engine/render_frames.js"
   }
 ]

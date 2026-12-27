@@ -1,0 +1,114 @@
+{
+  "motion": {
+    "repo": "https://github.com/thomas3p/storytelling-motion.git",
+    "commit": "c440fff6f387b0034d84c68c90d2736d5953b21a",
+    "read": [
+      "SKILL.md",
+      "references/pipeline.md",
+      "references/flatkit.md",
+      "references/smooth-motion.md"
+    ],
+    "checks": {
+      "SKILL.md": "4216ee75ccecc02a63656f11f71aa996a90ce97e8152020a6a21321735b124f2",
+      "references/pipeline.md": "149d14b0bf74dcd7f3d94987976d5e2b9f30e044b0c3442b0a12ef5dc119504c",
+      "references/flatkit.md": "f3d60006e00eee64bd821da0da6be5238ae9c1fb9f4923899c90308a43afa133",
+      "references/smooth-motion.md": "5af39b66f9c26e15345a868c019dd850d290f8b1c5f44395a44d22fb8eb6c508",
+      "scripts/setup_workspace.py": "64cd8dd92c758018a4cf2febbcdafcbf4562410612778f196decf159dcf02442",
+      "scripts/flatkit.js": "25e2a8eb2f0044a44cdea885d5b20e9fefe13ab06933c5c9825368da089633b1",
+      "scripts/personkit.py": "dd9aca4cd2b0f47bc70a5c6068c50b936001bc67b8a676dff56241fb4026822e",
+      "scripts/scenekit.py": "a67a34a0eeac9c755a74818552396f788200e5c237ce37996dc923cea99b6a27"
+    }
+  },
+  "town": {
+    "repo": "https://github.com/CocajolaOffical/town-story-engine.git",
+    "commit": "709befbdfc002d8065014fffa1e86fe174f5b930",
+    "read": [
+      ".claude/skills/town-story-scripts/SKILL.md",
+      ".claude/skills/make-town-video/SKILL.md",
+      "bounce/STORY_PIPELINE.md",
+      "bounce/STYLE.md"
+    ],
+    "checks": {
+      ".claude/skills/town-story-scripts/SKILL.md": "add4ef46897042f1987328f8036ae07e10080b934dbd1291526d84e183df472c",
+      ".claude/skills/make-town-video/SKILL.md": "8b60c1d9761bdc7a326badffa0a54f360a5b9242b715c95e0c30d3f4039e09d3",
+      "bounce/STORY_PIPELINE.md": "2efa2b06533b368a3cfc71b7d89a61999f88242543e91155016c679a6195baf6",
+      "bounce/STYLE.md": "fd40d99f69c83ae69434115f93830bf8ba86098fc6fe44ccec7ee777733b8855",
+      "bounce/tools/plan_story.py": "8b78e96cc2d43729bf7275f8b7a69fb133dbdf2b0975450d5bab8b4d662ecd62",
+      "bounce/render/blender_render.py": "77a85c97b1ec1a3e00bd2c32dd770f15a306d145fb52e7a5246df171e053a33f",
+      "bounce/core/anim.py": "0597fee870019578e4303aa3d9d4e372e271039029b059bcf787966e1da449ef",
+      "bounce/run.py": "7eb7c1146a6283a00acac8b287c3c3cf930fcd93b82c086578fcf942548fe734"
+    }
+  },
+  "cartoon": {
+    "repo": "https://github.com/silenveritas/codex-cartoon-3d-short.git",
+    "commit": "8bac6d6d4dc0160d871f88fb66a7ad143742d28b",
+    "read": [
+      "SKILL.md",
+      "references/production.md",
+      "references/bridge-look.md"
+    ],
+    "checks": {
+      "SKILL.md": "9e9134f303fd15bc3e17bf3f6527fb602889bce0d6b87b98ef91f6b80af3b692",
+      "references/production.md": "91f3340b4ab5600c2aa1b0d13167276deb84abb9011da3d3842d769b1870c98b",
+      "references/bridge-look.md": "4ddd2c06cfb7deba57b253d489e69197a14ad5864f44e068744d7ac903b494da",
+      "templates/starter/index.tsx": "28479d45c9b935ebe65ae022aba551385b759b88756a05a95c4a9f823b726d62",
+      "templates/bridge/Bridge.tsx": "4f196f5382eebdfd7486bed145cf1d3962ebaeca62eed6606d94f224cf0c18b9",
+      "templates/bridge/toon.ts": "ed6823daad4cc5cdb88a7215502af545fe621efc18d58ea175f7464cc02fd725"
+    }
+  },
+  "paper": {
+    "repo": "https://github.com/mominbot999/papercut-shorts.git",
+    "commit": "f6033e5bcda5dd65c5793a4e51fbe1b535803a1c",
+    "read": [
+      "SKILL.md",
+      "references/story-guide.md",
+      "references/assets.md"
+    ],
+    "checks": {
+      "SKILL.md": "29d697781798ebabffc252623f9e039c06b5ffb6e326a1b14ac5502235c02682",
+      "references/story-guide.md": "61cbe64378c373310cb6061a3983a3038cb9901f8de511bf497d56d81263a5ae",
+      "references/assets.md": "e9757e67e8a9666caa6c4be3b8fa4bc3ef14c100b07a525cdb06787b9f8f0e5c",
+      "engine/index.html": "a853065935e9d2300859c9dee0a74b75b35b19ee43a19facb06f69b4dc1574d4",
+      "engine/engine.js": "243d611c3bea918da8943a46f2b301b306d6789484641b0db71c84b980f1d80c",
+      "engine/assets.js": "d567adbb5660d7d5c432d7d895daae57e8f3edaadebdafd7dd328dcac5fda7d0",
+      "scripts/render.py": "3cb58a3826621d9c8f408eb4749c4c0fcac94cbcb194d83caf95e38ab6712538"
+    }
+  },
+  "ghost": {
+    "repo": "https://github.com/KJ-AIML/ghost-shorts-director.git",
+    "commit": "5ba62781f87108d104be1ed3cdf9425a2bcdc595",
+    "read": [
+      "SKILL.md",
+      "references/story-engine.md",
+      "references/direction-and-quality-loop.md",
+      "references/style-2d-thai-ghost.md"
+    ],
+    "checks": {
+      "SKILL.md": "3a073d0b7a4e363b3091e34ceeab782492dbf14901f82997da4402a15e42b811",
+      "references/story-engine.md": "93957d84cb6fc57e7d7d333555f420a8492094ce906aea313ba0a7b34442aedd",
+      "references/direction-and-quality-loop.md": "44c1c2b5c2f870850df6e1914094f31d798056a76fc73b8c711b81a783ad8260",
+      "references/style-2d-thai-ghost.md": "67fbcd3729a2b00fa0c245b0594b3d5d96409d42166f023d9a9e570b813e76fe",
+      "references/series-engine.md": "0a1ecd33fb48bbec3fe28efcc6eee1ce80a8de353decb2cc0d4a801686a66024",
+      "references/audio-and-voices.md": "5bd70052e7749d6f25ff31847e9e77a1743a808eefbe6f23ccbfb7b1813da09d"
+    }
+  },
+  "shadow": {
+    "repo": "https://github.com/BetaVersionHQ/beta-version-silhouette-studio.git",
+    "commit": "c7595f7ff97979b6a895350e1057dc0fc149862f",
+    "read": [
+      "skill/SKILL.md",
+      "kit/references/rules.md",
+      "kit/references/story.md",
+      "kit/references/engine-guide.md"
+    ],
+    "checks": {
+      "skill/SKILL.md": "45f23ba4809b3f49dca8a72e10377003c1fb5108be365e63f1216093ba299639",
+      "kit/references/rules.md": "2ec7c3244e678322542d34647aca53483fd408f2a887db05a9c69e8d9f4b5755",
+      "kit/references/story.md": "13bd0198560e7874fca1a3d0568e6c525e22c04612da7dc186fc641f45c7ec27",
+      "kit/references/engine-guide.md": "f7fd142d1b13bce46bd50cab8b60cff43481eb396045d81592d78c3ab8c788b7",
+      "kit/engine/render_frames.js": "5c6734a1f7afecd8adbff2b18bc07e2b8f84263ec754671f5b7fa913c7a91364",
+      "kit/common/build.py": "c23861d346b176025fb808b49737bb54eee5eb2e674281f29462fd6c42d8f5b1",
+      "kit/engine/js/core.js": "d46806c05c9a03e47bd019d8d7064571e9bfbd437d8fdf05d17da7f78a2a04e4"
+    }
+  }
+}

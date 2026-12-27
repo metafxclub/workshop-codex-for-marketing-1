@@ -119,5 +119,5 @@ def main():
  if not args.check:
   HOME.mkdir(exist_ok=True,parents=True)
   tmp=CONFIG.with_suffix('.tmp');tmp.write_text(json.dumps(cfg,indent=2),encoding='utf8');tmp.replace(CONFIG)
- print(json.dumps(dict(ready=True,engine='OmniVoice',reused=reused,characters=19,anchors=5,variants=len(read(VOICE/'variants.json')),images=10,home=str(HOME))))
+ print(json.dumps(dict(ready=True,engine='OmniVoice',reused=reused,characters=19,anchors=5,variants=len(read(VOICE/'variants.json')),groups=6,home=str(HOME))))
 if __name__=='__main__':main()

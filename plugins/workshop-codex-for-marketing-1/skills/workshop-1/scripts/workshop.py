@@ -1,6 +1,7 @@
 """Local CLI for the Codex workshop. No server or credentials needed."""
 import argparse,sys
 from pathlib import Path
+from sources import CARDS
 from setup import HERE,ROOT,CONFIG,VOICE,read,run
 ASSETS=ROOT/'assets'
 LOOKS={x['look']:x for x in read(ASSETS/'looks.json')}
@@ -21,6 +22,7 @@ def number(x,lo,hi):
 def validate(data):
  require(isinstance(data,dict) and not set(data)-FIELDS,'Unknown project option. This workshop only accepts local OmniVoice scripts.')
  look=data.get('look')
+ if str(look).upper() in CARDS:look=data['look']=CARDS[str(look).upper()]
  require(look in LOOKS,'Choose a look from 01 to 10')
  require(data.get('method') in LOOKS[look]['methods'],'Choose one of '+str(LOOKS[look]['methods']))
  require(isinstance(data.get('title'),str) and data['title'].strip(),'Missing title')
@@ -45,17 +47,21 @@ def validate(data):
    if k in l:require(type(l[k]) is bool,f'Line {i} use a boolean for {k}')
  return data
 def welcome():
- for name in ['board']+list(LOOKS):
+ for name in ['board','01','03','04','07','08','09','10']:
   if not (ASSETS/'gallery'/(name+'.jpg')).is_file():sys.exit('Missing gallery image '+name)
  print('Workshop Codex for Marketing - 1')
  print('![เลือกภาพสำหรับละครของคุณ]('+str((ASSETS/'gallery/board.jpg').as_posix())+')')
  print('[ดูภาพแยกและฟังเสียงครบทุกคน]('+URL+'#readme)')
  for code in ['m08-voice','f02-voice','OmniVoice-Reel']:
   print((VOICE/(code+'.mp3')).as_posix())
- print('อยากทำละครสั้นเรื่องอะไรครับ ลองเรื่องผีไหม หรือมีฉากที่อยากเห็นอยู่แล้ว? เลือกภาพ 01–10 แล้วลองจับคู่เสียงกันครับ')
+ print('อยากทำละครสั้นเรื่องอะไรครับ ลองเรื่องผีไหม หรือมีฉากที่อยากเห็นอยู่แล้ว? เลือกภาพ M1–M6 แล้วลองจับคู่เสียงกันครับ')
+def validate_timeline(path):
+ data=read(path)
+ data['look']=CARDS.get(str(data['look']).upper(),data['look'])
+ return data
 def main():
  pa=argparse.ArgumentParser()
- pa.add_argument('command',choices=['start','gallery','voices','validate','speak','render','frames'])
+ pa.add_argument('command',choices=['start','gallery','voices','validate','prepare','speak','render','frames'])
  pa.add_argument('story',type=Path,nargs='?')
  pa.add_argument('--preview',action='store_true')
  args=pa.parse_args()
@@ -64,7 +70,10 @@ def main():
   for k,v in sorted(BANK.items()):print(k,v['name'],v['label'],', '.join(v['tracks']))
   return
  if cmd in ('start','gallery'):
-  if cmd=='start':run([sys.executable,'-B','-X','utf8',HERE/'setup.py'])
+  if cmd=='start':
+   run([sys.executable,'-B','-X','utf8',HERE/'setup.py'])
+   run([sys.executable,'-B','-X','utf8',HERE/'sources.py','install'])
+   run([sys.executable,'-B','-X','utf8',HERE/'dependencies.py'])
   welcome();return
  if not args.story:pa.error('Provide project/story.json')
  story=args.story.resolve()
@@ -72,13 +81,14 @@ def main():
  print('OK',data['title'],len(data['lines']),LOOKS[data['look']]['name'],flush=True)
  if cmd=='validate':return
  if ROOT in story.parents:sys.exit('Copy the example into a separate project folder first.')
+ from native import prepare,render_native
+ if cmd=='prepare':prepare(story.parent,data);return
  run([sys.executable,'-B','-X','utf8',HERE/'setup.py'])
  cfg=read(CONFIG)
  require(cfg['provider']=='OmniVoice','OmniVoice required')
  run([cfg['voice_python'],'-B','-X','utf8',HERE/'speak.py',story])
  if cmd=='speak':return
- flags=[story.parent/'stills'] if cmd=='frames' else []
- run([cfg['visual_python'],'-B','-X','utf8',HERE/'render.py',story.parent,360 if args.preview else 1080,*flags])
+ render_native(story.parent,validate_timeline(story.parent/'timeline.json'),args.preview,cmd=='frames')
 if __name__=='__main__':
  try:main()
  except ValueError as err:sys.exit(str(err))

@@ -1,0 +1,47 @@
+# Story guide
+
+## The 8-beat formula (40–60 s)
+
+| # | Beat | Length | What the caption does | Example (first-bangla-type) |
+|---|---|---|---|---|
+| 1 | **Hook** | 3.5–4.5 s | Asks the question the video answers, or states a surprising fact | "Who made the first Bangla type?" |
+| 2 | Setting | 5–6 s | When and where | "1778. On the banks of the Hooghly, Bengal." |
+| 3 | Character | 5–6 s | Who, doing what | "An Englishman, Halhed, was writing a Bengali grammar." |
+| 4 | Problem | 5 s | The obstacle | "But there was no Bangla type to print it." |
+| 5 | Turning point | 5–6 s | Someone acts | "Charles Wilkins took on the job of making the type." |
+| 6 | Twist / credit | 6 s | The detail people don't know | "A Bengali craftsman, Panchanan Karmakar, cut it in metal." |
+| 7 | Payoff | 6 s | The result | "In 1778 the first book in Bangla type was printed." |
+| 8 | Why it matters | 5–6 s | Connect to the viewer's life today | "Printed Bangla today began right there." |
+| 9 | End card | 3–4 s | Share/follow CTA + sources | "Learned something? Share it." |
+
+Variations: for a **how-it-works** explainer use hook → the thing → step 1–4 → result → CTA. For a **product story** use problem → the moment → the product → how it helps → proof (only real numbers) → CTA.
+
+## Caption rules
+
+- ≤ 12 words, ≤ 2 lines at 78 px. Spoken language, short words.
+- One `*accent*` word: the name, number or idea the viewer must remember.
+- Captions reveal word by word over the first ~55% of the shot, then hold. Viewers need ~0.3 s per word to read — that's what the engine uses; don't make shots shorter than `words × 0.3 + 1.5` s.
+- End each caption with proper punctuation (। for Bangla).
+
+## Composition
+
+- Stage 1080×1920. Ground line y≈1250–1300. Caption band y 1300–1560 (default) — keep it clear, with a mid-to-dark background (river, wood floor, grass) behind white text.
+- Hook captions sit at the top (y≈300); place hero objects in the middle (y 700–1250).
+- Leave 60 px margins left/right; the engine's camera zoom can push edge objects off-screen — check the stills.
+- Layer order = depth: sky (0) → sun/clouds (0.05–0.1) → far hills (0.15–0.2) → buildings (0.35–0.45) → ground (0.3–0.55) → characters/props (0.6–0.8) → floating extras (0.85–0.9).
+- One focal point per shot. Let entrances lead the eye in reading order (left → right, back → front), staggered 0.3–0.5 s apart.
+
+## Camera
+
+- Slow and continuous: pan 80–140 px or zoom 4–12% per shot. Alternate directions between shots so cuts feel lively.
+- Bigger moves only on the hook and the payoff.
+
+## Timing cheat-sheet
+
+| Thing | Value |
+|---|---|
+| Entrance duration | 0.5–0.8 s (drop: 0.6–0.8 s) |
+| Stagger between entrances | 0.3–0.5 s |
+| First entrance | 0.1–0.3 s into the shot |
+| Transition | automatic 0.25 s dip through the paper colour |
+| Music | bpm 84–100 for stories, 100–120 for upbeat explainers |

@@ -1,5 +1,5 @@
 """Install one Codex workshop. Keep machine-specific settings outside this repository."""
-import argparse, json, os, shutil, subprocess as sp, sys
+import argparse, json, os, shutil, subprocess as sp, sys, time
 from pathlib import Path
 if sys.version_info<(3,10):sys.exit('Please run with Python 3.11 or 3.12.')
 ROOT=Path(__file__).resolve().parent
@@ -16,10 +16,12 @@ def copy_skill(folder):
  if target.exists():
   if target.is_symlink() or not marker.is_file() or marker.read_text(encoding='utf8')!=SELECTOR:
    sys.exit('This destination is already in use. Kept existing files at '+str(target))
-  for f in SKILL.rglob('*'):
-   if f.is_file() and (not (target/f.relative_to(SKILL)).is_file() or f.read_bytes()!=(target/f.relative_to(SKILL)).read_bytes()):
-    sys.exit('Installed skill differs. Kept local files at '+str(target)+'. Use a new folder or the native plugin installer.')
- else:
+  if all((target/f.relative_to(SKILL)).is_file() and f.read_bytes()==(target/f.relative_to(SKILL)).read_bytes() for f in SKILL.rglob('*') if f.is_file() and f.suffix!='.pyc'):return target
+  backup=folder.parent/'workshop-backups'/('workshop-1-'+str(time.time_ns()))
+  backup.parent.mkdir(exist_ok=True)
+  target.rename(backup)
+  print('Saved previous standalone skill at',backup)
+ if not target.exists():
   shutil.copytree(SKILL,target,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
   marker.write_text(SELECTOR,encoding='utf8')
  return target
@@ -37,6 +39,8 @@ def native(cli):
  row=listed()
  if not row or not row.get('installed') or not row.get('enabled'):
   sys.exit('Codex did not enable '+SELECTOR+'. Check Codex plugin settings.')
+ expected=json.loads((ROOT/'plugins'/NAME/'.codex-plugin/plugin.json').read_text('utf8'))['version']
+ if row.get('version')!=expected:sys.exit('Unexpected plugin version. Check the registered marketplace root.')
  return Path(data['installedPath'])/'skills/workshop-1'
 def main():
  p=argparse.ArgumentParser()
@@ -49,6 +53,8 @@ def main():
  if args.check:options.append('--check')
  print('Local voice engine • OmniVoice • https://huggingface.co/k2-fsa/OmniVoice#license • CC BY-NC',flush=True)
  run(sys.executable,'-B','-X','utf8',SCRIPTS/'setup.py','--verify',*options)
+ run(sys.executable,'-B','-X','utf8',SCRIPTS/'sources.py','check' if args.check else 'install')
+ run(sys.executable,'-B','-X','utf8',SCRIPTS/'dependencies.py',*(['--check'] if args.check else []))
  dest=SKILL
  if not args.check:
   cli=shutil.which('codex')

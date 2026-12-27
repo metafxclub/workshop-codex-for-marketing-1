@@ -22,8 +22,23 @@ class Package(unittest.TestCase):
   methods={m for v in looks.values() for m in v['methods']}
   self.assertEqual(methods,{'S','T','G','GS','R1','R4','R6'})
   self.assertEqual(set(read(cli.ASSETS/'stories.json')),methods)
-  for code in list(looks)+['board']:
+  for code in ['01','03','04','07','08','09','10','board']:
    self.assertTrue((cli.ASSETS/'gallery'/(code+'.jpg')).read_bytes().startswith(b'\xff\xd8'))
+ def test_native_modules(self):
+  import sources
+  self.assertEqual(len(sources.CARDS),6)
+  self.assertEqual({cli.LOOKS[k]['engine'] for k in sources.CARDS.values()},set(sources.SOURCES))
+  for key,spec in sources.SOURCES.items():
+   for path in spec['read']:
+    self.assertTrue(sources.checked(sources.archive(key,path),spec['checks'][path]),path)
+  self.assertEqual(cli.LOOKS['01']['mode'],cli.LOOKS['02']['mode'])
+  self.assertEqual({cli.LOOKS[n]['engine'] for n in ('04','05','06')},{'town'})
+  self.assertFalse((cli.ASSETS/'stage/world.js').exists())
+  self.assertFalse((SKILL/'scripts/render.py').exists())
+  for card,k in sources.CARDS.items():
+   plan=read(SKILL/'examples/first.json');plan.update(look=card,method=cli.LOOKS[k]['methods'][0])
+   self.assertEqual(cli.validate(plan)['look'],k)
+  cli.validate(read(SKILL/'examples/town/story.json'))
  def test_voices(self):
   files={v['file'] for row in cli.BANK.values() for v in row['tracks'].values()}
   files.update(v for _,v in cli.VARIANTS)

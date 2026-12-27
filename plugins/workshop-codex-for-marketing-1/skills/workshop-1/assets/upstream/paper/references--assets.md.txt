@@ -1,0 +1,61 @@
+# Asset reference
+
+All assets live in `engine/assets.js`. Use them in a layer as `{ asset: "name", opts: { … } }`.
+Full-width assets (`hills`, `river`, `ground`, `wall`) ignore `x` and span the stage; place them with `y` (bottom edge) and `opts.height`.
+
+## Backgrounds
+
+| Asset | Options | Notes |
+|---|---|---|
+| `hills` | `color`, `amp` (bump height), `seed` (shape), `height` | Wobbly paper-cut horizon. Stack 2 with different depths and colours for depth. |
+| `river` | `color`, `height` | Water with wave marks. |
+| `ground` | `color`, `height` | Floor / field with plank lines. Wood by default; use green for grass. |
+| `wall` | `color`, `height` | Interior wall with a skirting line. |
+
+Skies (`shot.sky`): `dawn`, `day`, `dusk`, `night`, `paper`.
+
+## Scenery
+
+| Asset | Options |
+|---|---|
+| `sun` | `color`, `r` |
+| `moon` | `r` (crescent, best on `night`) |
+| `cloud` | `color` — pair with `loop: { type: "drift" }` |
+| `tree` | `color`, `trunk`, `size` |
+| `palm` | `size` — pair with `loop: { type: "sway" }` |
+| `house` | `color`, `roof`, `size` |
+| `colonial` | `color`, `trim`, `size`, `label` — arched colonial building |
+| `boat` | `color`, `sail`, `size` |
+
+## Characters
+
+`person` — `coat`, `skin`, `hair`, `hat` (`none` · `tricorn` · `topi` · `turban`), `pose` (`stand` · `write` · `point` · `think` · `cheer`), `size`. Use `flip: true` on the layer to face left. Height ≈ 470 px at scale 1; feet at the layer's `y`.
+
+## Props
+
+| Asset | Options |
+|---|---|
+| `desk` | `size` — with paper, quill and inkpot |
+| `typecase` | `filled` (true shows Bangla letters), `size` |
+| `block` | `letter`, `color`, `size` — wooden letter block |
+| `press` | `size` — wooden hand press |
+| `handle` | `size` — press lever, use `loop: { type: "stamp" }` |
+| `book` | `title`, `subtitle`, `color`, `titleSize`, `size` |
+| `question` | `color`, `size` — big "?" |
+| `sparkle` | `color`, `size` — pair with `loop: { type: "pulse" }` |
+| `label` | `text`, `color`, `bg`, `font` — pill label, good for names and sources |
+
+## Palette (`PAPERCUT.palette`)
+
+paper `#f3e9d7` · ink `#2b2118` · cream `#fbf4e6` · red `#c8553d` · orange `#e8913a` · mustard `#e7b74a` · teal `#2f7f7a` · blue `#3b6ea8` · navy `#1f2f4a` · green `#5f9a4b` · darkgreen `#3e6e3a` · wood `#b07a4f` · darkwood `#6e452c` · skin tones `#f0c8a0` `#d9a066` `#a86b3c`
+
+## Adding an asset
+
+```js
+A.lamp = ({ color = P.mustard, size = 1 } = {}) => ({
+  w: 120 * size, h: 300 * size,
+  svg: `<g transform="scale(${size})">…flat shapes only…</g>`,
+});
+```
+
+Rules: flat fills (no gradients inside assets), 1–3 colours from the palette, simple silhouettes, the bottom of the drawing at the bottom of the box (so `y` = where it stands). The engine adds the paper-cut shadow.
