@@ -110,5 +110,16 @@
     "engine": "shadow",
     "mode": "short",
     "entry": "kit/engine/render_frames.js"
+  },
+  {
+    "look": "11",
+    "name": "การ์ตูนสืบสวน 2D",
+    "methods": [
+      "C"
+    ],
+    "description": "นักสืบตามรอยหลักฐานที่ขัดกับคำให้การ",
+    "engine": "crime",
+    "mode": "detective",
+    "entry": "engine/main.js"
   }
 ]

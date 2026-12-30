@@ -22,14 +22,14 @@ class Package(unittest.TestCase):
   self.assertEqual(list((PLUGIN/manifest['skills']).glob('*/SKILL.md')),[SKILL/'SKILL.md'])
  def test_gallery(self):
   looks=cli.LOOKS
-  self.assertEqual(list(looks),['%02d'%i for i in range(1,11)])
+  self.assertEqual(list(looks),['%02d'%i for i in range(1,12)])
   methods={m for v in looks.values() for m in v['methods']}
-  self.assertEqual(methods,{'S','T','G','GS','R1','R4','R6'})
+  self.assertEqual(methods,{'S','T','G','GS','R1','R4','R6','C'})
   self.assertEqual(set(read(cli.ASSETS/'stories.json')),methods)
-  for code in ['01','03','04','07','08','09','10','board']:
+  for code in ['01','03','04','07','08','09','10','11','board']:
    self.assertTrue((cli.ASSETS/'gallery'/(code+'.jpg')).read_bytes().startswith(b'\xff\xd8'))
  def test_native_modules(self):
-  self.assertEqual(len(sources.CARDS),6)
+  self.assertEqual(len(sources.CARDS),7)
   self.assertEqual({cli.LOOKS[k]['engine'] for k in sources.CARDS.values()},set(sources.SOURCES))
   for key,spec in sources.SOURCES.items():
    for path in spec['read']:
@@ -42,6 +42,16 @@ class Package(unittest.TestCase):
    plan=read(SKILL/'examples/first.json');plan.update(look=card,method=cli.LOOKS[k]['methods'][0])
    self.assertEqual(cli.validate(plan)['look'],k)
   cli.validate(read(SKILL/'examples/town/story.json'))
+ def test_crime_bundle(self):
+  with tempfile.TemporaryDirectory() as d,patch.object(sources,'BASE',Path(d)):
+   root=sources.source('crime',install=True)
+   self.assertEqual(sources.source('crime'),root)
+   self.assertTrue((root/'engine/main.js').is_file())
+   self.assertFalse(list(root.rglob('*.mp3')))
+   self.assertIn('นักสืบ',(root/'templates/script-template.txt').read_text('utf8'))
+   self.assertIn('หักมุม',(root/'templates/script-template.txt').read_text('utf8'))
+   (root/'engine/main.js').write_bytes(b'broken')
+   with self.assertRaises(ValueError):sources.source('crime')
  def test_install_menu(self):
   import io,contextlib
   out=io.StringIO()
@@ -53,10 +63,10 @@ class Package(unittest.TestCase):
   self.assertEqual(out.getvalue().count(cli.choice_guide()),1)
   self.assertIn(cli.choice_guide(),(REPO/'README.md').read_text('utf8'))
   self.assertIn('| หมายเลข | สไตล์ภาพ | วิธีเล่าเรื่อง | เหมาะกับเรื่อง |',out.getvalue())
-  self.assertEqual(len(re.findall(r'^\| M[1-6] \|',out.getvalue(),re.M)),6)
-  self.assertLess(out.getvalue().index('| M6 |'),out.getvalue().index('**วิธีเลือก**'))
+  self.assertEqual(len(re.findall(r'^\| M[1-7] \|',out.getvalue(),re.M)),7)
+  self.assertLess(out.getvalue().index('| M7 |'),out.getvalue().index('**วิธีเลือก**'))
   self.assertLess(out.getvalue().index('**วิธีเลือก**'),out.getvalue().index('board.jpg'))
-  for example in ('เลือก M1 เรื่องผีโรงพยาบาล','คงบทเดิม เปลี่ยนเฉพาะภาพเป็น M4','36 แบบ','m08-voice.mp3','f02-voice.mp3'):
+  for example in ('เลือก M1 เรื่องผีโรงพยาบาล','คงบทเดิม เปลี่ยนเฉพาะภาพเป็น M4','49 แบบ','m08-voice.mp3','f02-voice.mp3'):
    self.assertIn(example,out.getvalue())
   for code,item in items.items():
    self.assertTrue(item['summary'] and item['fits'])
@@ -78,8 +88,8 @@ class Package(unittest.TestCase):
     extended.parent.rmdir()
     extended.parent.parent.rmdir()
  def test_all_pairings(self):
-  visual=['motion','town','cartoon','paper','ghost','shadow']
-  styles=['S','T','R4','R6','G','R1']
+  visual=['motion','town','cartoon','paper','ghost','shadow','crime']
+  styles=['S','T','R4','R6','G','R1','C']
   def matrix():
    for i,v in enumerate(sources.CARDS):
     for j,w in enumerate(sources.CARDS):
@@ -94,6 +104,16 @@ class Package(unittest.TestCase):
         if NATIVE:self.assertTrue(Path(path).is_file())
       self.assertEqual(sel['story_revision'],sources.SOURCES[visual[j]]['commit'])
       self.assertEqual(sel['revision'],sources.SOURCES[visual[i]]['commit'])
+      if NATIVE:
+       import contextlib,io
+       out=io.StringIO()
+       with contextlib.redirect_stdout(out):
+        sources.show_guides(dict(sel,story_context=sources.story_context('ประตูต่างโลก')),'full' if series else 'story')
+       voice=(SKILL/'references/voice-direction.md').read_text('utf8').strip()
+       self.assertEqual(out.getvalue().count(voice),1)
+       self.assertTrue(out.getvalue().strip().endswith(voice))
+       for path in sel['story_instructions']:
+        self.assertIn(Path(path).read_text('utf8').strip(),out.getvalue())
       if i!=j:
        unused=set(sources.SOURCES[visual[i]]['story'])-{'SKILL.md','skill/SKILL.md'}
        self.assertFalse({str(Path(sel['root'])/p) for p in unused}&set(sel['instructions']))
@@ -122,10 +142,10 @@ class Package(unittest.TestCase):
    with self.assertRaises(ValueError):sources.load_project(story)
    self.assertEqual(choose('M3')['story_style'],'M3')
    self.assertEqual(choose('03',story_style='M2')['mode'],'personkit')
-   with self.assertRaises(ValueError):choose('M1',story_style='M7')
+   with self.assertRaises(ValueError):choose('M1',story_style='M8')
  def test_native_story_choices(self):
   expected={'M1':('motion','S'),'M2':('town','T'),'M3':('cartoon','R4'),
-            'M4':('paper','R6'),'M5':('ghost','G'),'M6':('shadow','R1')}
+            'M4':('paper','R6'),'M5':('ghost','G'),'M6':('shadow','R1'),'M7':('crime','C')}
   example=read(SKILL/'examples/first.json')
   self.assertNotIn('method',example)
   with patch.object(sources,'source',side_effect=lambda key:Path('native')/key):
@@ -145,7 +165,7 @@ class Package(unittest.TestCase):
       self.assertIn('story-engine.md',names)
       self.assertEqual('series-engine.md' in names,series)
       if series:self.assertLess(names.index('series-engine.md'),names.index('story-engine.md'))
-   for number,method in enumerate(('S','S','S','T','T','T','R4','R6','G','R1'),1):
+   for number,method in enumerate(('S','S','S','T','T','T','R4','R6','G','R1','C'),1):
     self.assertEqual(cli.validate(dict(example,look='%02d'%number))['method'],method)
    self.assertTrue(cli.validate(dict(example,look='09',method='GS'))['series'])
    for edit in [dict(look='M5',method='G',series=True),dict(look='M2',method='GS'),
@@ -220,6 +240,7 @@ class Package(unittest.TestCase):
      follow=cmd[:6]+['--project',folder,'--direction','ให้คนไข้เป็นคนช่วยพยาบาล']
      revised=subprocess.check_output(follow,encoding='utf8')
      self.assertIn('ให้ AI ช่วยเรียบเรียง',revised)
+     self.assertIn((SKILL/'references/voice-direction.md').read_text('utf8').strip(),revised)
      adjusted=sources.select_project(folder)
      self.assertEqual(adjusted['story_context']['mode'],'guided')
      self.assertEqual(adjusted['story_context']['topic'],'ผีโรงพยาบาล')
@@ -242,22 +263,24 @@ class Package(unittest.TestCase):
   files={v['file'] for row in cli.BANK.values() for v in row['tracks'].values()}
   files.update(v for _,v in cli.VARIANTS)
   self.assertEqual(len(cli.VARIANTS),60)
-  self.assertEqual(len(files),109)
-  self.assertEqual(len(cli.BANK),24)
+  self.assertEqual(len(files),110)
+  self.assertEqual(len(cli.BANK),25)
+  self.assertEqual(cli.BANK['m11']['finish'],'studio')
+  self.assertEqual(cli.BANK['m11']['tracks']['normal']['file'],'m11-normal.flac')
   self.assertEqual(files,{f.name for f in VOICE.glob('*.flac')})
   index=read(VOICE/'integrity.json')
   self.assertEqual(set(index),{f.name for f in VOICE.iterdir()}-{'integrity.json'})
   for f,h in index.items():self.assertEqual(digest(VOICE/f),h,f)
   for k in cli.BANK:
    if k[0] in 'mf':self.assertIn(k+'-voice.mp3',index)
-  self.assertEqual(len({index[f] for f in files}),109)
+  self.assertEqual(len({index[f] for f in files}),110)
  def test_scripts(self):
   plan=read(SKILL/'examples/first.json')
   cli.validate(plan)
   for look in cli.LOOKS.values():
    for method in look['methods']:
     cli.validate(dict(plan,look=look['look'],method=method))
-  for patch in [{'look':'11'},{'method':'G'},{'provider':'other'},{'fps':0},{'seconds':-1}]:
+  for patch in [{'look':'12'},{'method':'G'},{'provider':'other'},{'fps':0},{'seconds':-1}]:
    with self.assertRaises(ValueError):cli.validate(dict(plan,**patch))
   for key,value in [('variant','../x.wav'),('voice','none'),('mood','unknown'),('pause',-2),('audio','x.wav')]:
    test=copy.deepcopy(plan);test['lines'][0][key]=value

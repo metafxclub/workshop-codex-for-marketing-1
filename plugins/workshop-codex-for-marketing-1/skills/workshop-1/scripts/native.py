@@ -35,6 +35,10 @@ def prepare(work,data):
   copy_once(root/'examples/demo/plan.json',project/'example-only.json')
  elif key=='ghost':
   copy_once(root/'references/style-2d-thai-ghost.md',project/'direction-guide.md')
+ elif key=='crime':
+  copy_once(root/'templates/script-template.txt',project/'script-template.txt')
+  copy_once(root/'example/room404/episode.js',project/'example-only.js')
+  copy_once(root/'engine',project/'engine')
  r.update(project=str(project),story=data['title'],brief=data.get('brief'),voice='OmniVoice')
  write(project/'dispatch.json',r)
  print('Use the selected writing and production guides for staging in',project)
@@ -58,6 +62,31 @@ def node_install(folder):
  run([executable(manager),*args],cwd=folder)
 def ffmpeg(cfg,*args,cwd=None):
  run([cfg['ffmpeg'],'-loglevel','error','-y',*args],cwd=cwd)
+def sync_shadow(tl,data):
+ # The native builder inserts 250 ms after every take. Keep its staging and
+ # map positions inside each gap onto the actual interval between takes.
+ if [l['text'] for l in tl['lines']]!=[l['text'] for l in data['lines']]:
+  raise ValueError('Native dialogue and OmniVoice text differ')
+ if data['duration']>120:raise ValueError('Silhouette shorts support up to 120 seconds')
+ if abs(tl['lines'][0]['start']-data['lines'][0]['start'])>.06:
+  raise ValueError('Begin film/story.py with a 0.12 second beat')
+ anchors=[(0.,0.)]
+ for line,take in zip(tl['lines'],data['lines']):
+  duration=take['end']-take['start']
+  if abs(line['dur']-duration)>.06:raise ValueError('Native take duration differs from OmniVoice')
+  anchors.extend([(line['start'],take['start']),(line['start']+line['dur'],take['end'])])
+  line.update(start=take['start'],dur=duration)
+ anchors.append((tl['end'],data['duration']))
+ def at(t):
+  for (a,x),(b,y) in zip(anchors,anchors[1:]):
+   if t<=b:return x+(y-x)*(t-a)/(b-a)
+  return data['duration']
+ for scene in tl['scenes']:
+  scene.update(start=at(scene['start']),end=at(scene['end']))
+  if scene['end']<=scene['start']:raise ValueError('Leave time for scene '+scene['name']+' in the voice plan')
+ tl['marks']={k:at(t) for k,t in tl['marks'].items()}
+ for effect in tl['sfx']:effect['t']=at(effect['t'])
+ tl['end']=data['duration']
 def render_shadow(root,p,data,work,build,width,cfg):
  film=p/'film';engine=root/'kit/engine'
  if data['fps']!=30:raise ValueError('Silhouette short projects use 30 fps')
@@ -72,9 +101,10 @@ def render_shadow(root,p,data,work,build,width,cfg):
   ffmpeg(cfg,'-ss',str(l['start']),'-i',work/'voices.wav','-t',str(l['end']-l['start']),'-ar','48000','-ac','1','-c:a','pcm_s16le',dst)
  run([sys.executable,'-B','-X','utf8',root/'kit/common/build.py',film],cwd=root/'kit')
  tl=read(film/'timeline.json')
- if [l['text'] for l in tl['lines']]!=[l['text'] for l in data['lines']]:raise ValueError('Native dialogue and OmniVoice text differ')
- for l,v in zip(tl['lines'],data['lines']):
-  if abs(l['start']-v['start'])>.06:raise ValueError('Align the beats and GAP in film/story.py to timeline.json before rendering')
+ sync_shadow(tl,data)
+ calendar=read(film/'calendar.json')
+ for slot,scene in zip(calendar['scenes'],tl['scenes']):slot['start']=scene['start']
+ write(film/'timeline.json',tl);write(film/'calendar.json',calendar)
  if not (film/'env.json').exists():write(film/'env.json',{})
  env=dict(os.environ,N=str(data['frames']),S0='0',TIER='ANYGPU',SS_SCALE=str(width/720))
  run([executable('node'),engine/'render_frames.js',film,build],cwd=engine,env=env)
@@ -129,6 +159,12 @@ def render_native(work,data,preview=False,stills=False):
   run([cfg['visual_python'],'-B','-X','utf8',HERE/'paper_local.py',p,movie,width,data['fps']],cwd=p)
  elif key=='shadow':
   inputs=render_shadow(root,p,data,work,build,width,cfg)
+ elif key=='crime':
+  from crime_native import render_crime
+  target=render_crime(root,p,data,work,build,width,cfg,preview)
+  write(work/(target.stem+'.engine.json'),dict(**sel,voice='OmniVoice',frames=data['frames'],run=str(build)))
+  print(target)
+  return
  elif key=='ghost':
   need(p/'direction.md');need(p/'index.html')
   run([cfg['visual_python'],'-B','-X','utf8',HERE/'ghost_local.py',p,build,width,data['frames'],data['fps']],cwd=p)

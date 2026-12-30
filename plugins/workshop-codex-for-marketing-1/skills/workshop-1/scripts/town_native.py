@@ -18,6 +18,12 @@ def blender(engine):
 
 def save(p,obj):
  p.write_text(json.dumps(obj,ensure_ascii=False,indent=2),encoding='utf8')
+def word_timings(line):
+ # Keep each phrase within its recorded take. No word can span a directed rest.
+ for part in line.get('parts') or [line]:
+  tokens=part['text'].split()
+  for j,token in enumerate(tokens):
+   yield token,[part['start']+(part['end']-part['start'])*v/len(tokens) for v in (j,j+1)]
 def stage(engine,clip,data,build):
  plan=read(clip/'plan.json')
  lines=data['lines'];beats=plan['beats']
@@ -33,10 +39,8 @@ def stage(engine,clip,data,build):
  words=[];times=[]
  for l,b in zip(lines,beats):
   if not b.get('set') or not b.get('place') or not b.get('do'):raise ValueError('Missing Town set, marks or actions')
-  tokens=l['text'].split()
-  for j,token in enumerate(tokens):
-   words.append(token)
-   times.append([l['start']+(l['end']-l['start'])*v/len(tokens) for v in [j,j+1]])
+  for token,span in word_timings(l):
+   words.append(token);times.append(span)
  save(build/'plan.json',plan)
  save(build/'timings.json',dict(words=words,times=times,duration=data['duration']))
  sys.path.insert(0,str(engine/'bounce/tools'))

@@ -31,7 +31,7 @@ def native(cli):
  def capture(*args):
   return sp.check_output([cli,'plugin',*map(str,args),'--json'],encoding='utf8')
  def listed():
-  result=json.loads(capture('list'))
+  result=json.loads(capture('list','--marketplace',MARKET))
   rows=result.get('installed',result.get('plugins',[]))
   return next((p for p in rows if p['pluginId']==SELECTOR),None)
  run(cli,'plugin','marketplace','add',ROOT)

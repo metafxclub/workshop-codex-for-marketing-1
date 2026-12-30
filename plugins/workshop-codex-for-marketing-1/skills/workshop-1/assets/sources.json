@@ -138,5 +138,41 @@
       "skill/SKILL.md",
       "kit/references/story.md"
     ]
+  },
+  "crime": {
+    "bundle": "native.zip",
+    "commit": "24e37d2cc758ea6eb0d07d99205ac844e53a7b884664640615039e5b6a15581b",
+    "read": [
+      "SKILL.md",
+      "HOW-TO-USE.md",
+      "templates/script-template.txt"
+    ],
+    "checks": {
+      "HOW-TO-USE.md": "4ad74498173ee5fb4110bbd54399cbfb894abffd03face1fdf49a7937a9d81a4",
+      "SKILL.md": "ddf7957b73268d6af775d96696c50d8b8f5adf7a2ffffd88dd968cdcd2dc7abb",
+      "engine/fonts/Cinzel.ttf": "f4d83d34d1f6c741193e4acf4b3dff9531e5a67b6aa65228d00a7db72a4e0f34",
+      "engine/fonts/Itim-Regular.ttf": "9164d7eb92ca717b53b07193e3445c96782222d24215151b8d2851b576b17645",
+      "engine/fonts/Kanit-Bold.ttf": "5dec5b080dab13de9d2295437c0ff3ec05c9e75587dfc31358c005eb4efa5e70",
+      "engine/fonts/Kanit-SemiBold.ttf": "67e64baf1a7e6e076435518ff0e6bf25c4d74b98143cd1a2688db906c0abce11",
+      "engine/fonts/Prompt-Bold.ttf": "02813ca4f93c1df27e271f10fef3db6e34e66751ae1f4a3ed82ae06cb20150ea",
+      "engine/fonts/Prompt-Medium.ttf": "6a42451be692eba473c639f4bcdc6c6d9160a3d632319a64287e3ed1fae15d6b",
+      "engine/fonts/Prompt-Regular.ttf": "dbd497803cec3caffbc6b7f599ca6fed8beea0ed7e0ad1e098130c5ebbc4fd42",
+      "engine/fonts/Prompt-SemiBold.ttf": "3285c9e6a4ebc480a6476a1a26b44d6eb0f9874025fa96e42afd52172b7f02b9",
+      "engine/lib.js": "8fefb57ca4665fbe8b934ce9e1355774b80d8131e155a41f63278c8c1a10e708",
+      "engine/main.js": "8d01d4aa53cfbf2ec8659e8107d36f8ca0848eaf512f3138ed706868307fc1a2",
+      "engine/sets.js": "184768137e722f16f1ddb504dc82d063c149fb9549483a3df65d73d4a82c3d93",
+      "engine/ui.js": "7d5f3cf735e12ffc5d6fa21f10d0972886ee950ce284862b2c78933f981c0669",
+      "example/room404/episode.js": "d1fd81a77069facf6fccb78110dad8018f5ee608a1ce563ddd78891326e75a6b",
+      "templates/script-template.txt": "2725c24200e35ad821006a33ce9373ccc631ba6dc8eb95aeac3bb0d967c74088",
+      "tools/effects.py": "6c89763073e451e9fa028932f53337aee986f91a4956e7e10250c7e8065937c8",
+      "tools/cover.js": "d29e870e53ffd3f3ebed9939ab3e14c5509855b8d786cfb8236f954993f1f536",
+      "tools/render.js": "ed5a214536dd20ac93341ebf5befa6cd61cfb123e9d3386b403c384f5581cb5c",
+      "tools/timing.py": "e0a724038d0a9b3e44491266929ff402efaa0582860aca15247b2243f3a6fdc7"
+    },
+    "story": [
+      "SKILL.md",
+      "HOW-TO-USE.md",
+      "templates/script-template.txt"
+    ]
   }
 }

@@ -59,6 +59,18 @@ footer{margin-top:24px;font-size:14px;color:var(--muted)}
 @media(max-width:1100px){.layout{grid-template-columns:minmax(0,1fr) 294px;gap:16px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.row{font-size:17px}}
 @media(max-width:810px){.layout{grid-template-columns:1fr}aside{position:static}header{font-size:10px;letter-spacing:1px}main{padding-top:22px}.cards{gap:11px}}
 @media(max-width:520px){.row{padding:9px 8px;font-size:14px;gap:6px}.card .row{flex-wrap:wrap;align-items:center}.card .row strong{width:100%;order:3;font-size:15px}.desc{padding:8px;font-size:14px}i{font-size:13px;padding:4px 6px}nav{gap:16px}[role=tab]{font-size:17px}#stories{grid-template-columns:1fr}#stories .card .row strong{width:auto;order:0}}
+#imageM7,#storyM7{grid-column:1/-1}
+#imageM2 img{object-position:center 15%}
+#imageM7{display:grid;grid-template-columns:56% 1fr;grid-template-rows:auto 1fr;align-items:start}
+#imageM7 .row{grid-column:2;grid-row:1;padding:19px 16px 6px}
+#imageM7 .desc{grid-column:2;grid-row:2;padding:6px 16px 18px}
+#imageM7 figure{grid-column:1;grid-row:1/3;align-self:center;aspect-ratio:16/9}
+#imageM7 figure img{object-fit:contain}
+#imageM7 .fits{margin-top:12px}
+#imageM7 .row:after{margin-left:0}
+#storyM7 .example{width:calc(100% - 26px)}
+@media(max-width:1020px){#imageM7{grid-template-columns:51% 1fr}}
+@media(max-width:640px){#imageM7{display:flex}#imageM7 .row{padding:10px}#imageM7 .row strong{width:auto;order:0}#imageM7 .desc{padding:10px}}
 </style>
 <body>
 <main>
@@ -89,7 +101,7 @@ footer{margin-top:24px;font-size:14px;color:var(--muted)}
 <p id="status" role="status">นำคำสั่งไปวางในแชต Codex ได้เลย</p>
 </aside>
 </div>
-<footer>ภาพ 6 ชุด × วิธีเล่า 6 แบบ จับคู่ได้ 36 แบบ &nbsp; · &nbsp; พากย์ไทยด้วย OmniVoice ในเครื่อง</footer>
+<footer>ภาพ 7 ชุด × วิธีเล่า 7 แบบ จับคู่ได้ 49 แบบ &nbsp; · &nbsp; พากย์ไทยด้วย OmniVoice ในเครื่อง</footer>
 </main>
 <script src="./menu.js"></script>
 <script>

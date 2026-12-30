@@ -119,5 +119,7 @@ def main():
  if not args.check:
   HOME.mkdir(exist_ok=True,parents=True)
   tmp=CONFIG.with_suffix('.tmp');tmp.write_text(json.dumps(cfg,indent=2),encoding='utf8');tmp.replace(CONFIG)
- print(json.dumps(dict(ready=True,engine='OmniVoice',reused=reused,characters=19,anchors=5,variants=len(read(VOICE/'variants.json')),groups=6,home=str(HOME))))
+ bank=read(VOICE/'voices.json')
+ anchors=sum(k.startswith('a') for k in bank)
+ print(json.dumps(dict(ready=True,engine='OmniVoice',reused=reused,characters=len(bank)-anchors,anchors=anchors,variants=len(read(VOICE/'variants.json')),groups=len(read(ROOT/'assets/sources.json')),home=str(HOME))))
 if __name__=='__main__':main()

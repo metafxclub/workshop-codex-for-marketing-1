@@ -1,12 +1,12 @@
-"""Install independent original tools at pinned revisions. Never register six more global skills."""
-import argparse,hashlib,json,os,shutil,subprocess as sp,tempfile
+"""Install independent original tools at pinned revisions behind one workshop skill."""
+import argparse,hashlib,json,os,shutil,subprocess as sp,tempfile,zipfile
 from pathlib import Path
 from setup import HOME,ROOT,read
 
 SOURCES=read(ROOT/'assets/sources.json')
 LOOKS={i['look']:i for i in read(ROOT/'assets/looks.json')}
 STORIES=read(ROOT/'assets/stories.json')
-CARDS={'M1':'01','M2':'04','M3':'07','M4':'08','M5':'09','M6':'10'}
+CARDS={'M1':'01','M2':'04','M3':'07','M4':'08','M5':'09','M6':'10','M7':'11'}
 BASE=HOME/'engines'
 def archive(key,name):
  return ROOT/'assets/upstream'/key/(name.replace('/','--')+'.txt')
@@ -16,7 +16,10 @@ def checked(file,expect):
   path=str(file.absolute())
   if not path.startswith('\\\\?\\'):
    file=Path('\\\\?\\UNC\\'+path[2:] if path.startswith('\\\\') else '\\\\?\\'+path)
- return file.is_file() and hashlib.sha256(file.read_bytes().replace(b'\r\n',b'\n')).hexdigest()==expect
+ if not file.is_file():return False
+ data=file.read_bytes()
+ if file.suffix.lower() not in ('.ttf','.zip'):data=data.replace(b'\r\n',b'\n')
+ return hashlib.sha256(data).hexdigest()==expect
 def verify(key,folder):
  spec=SOURCES[key]
  for path,sha in spec['checks'].items():
@@ -32,6 +35,23 @@ def source(key,install=False):
  if key=='town' and not override:override=os.getenv('TOWN_STORY_ENGINE')
  if override:return verify(key,Path(override).expanduser().resolve())
  folder=BASE/(key+'-'+rev[:12])
+ if 'bundle' in spec:
+  bundle=ROOT/'assets/upstream'/key/spec['bundle']
+  if not checked(bundle,rev):raise ValueError('Invalid native archive: '+key)
+  if not folder.is_dir():
+   if not install:raise ValueError('Missing native module '+key+'. Run install.py first.')
+   BASE.mkdir(parents=True,exist_ok=True)
+   with tempfile.TemporaryDirectory(dir=BASE) as tmp,zipfile.ZipFile(bundle) as z:
+    if sorted(z.namelist())!=sorted(spec['checks']):raise ValueError('Unexpected native files: '+key)
+    work=Path(tmp)/'kit'
+    for name in spec['checks']:
+     dst=(work/name).resolve()
+     if work.resolve() not in dst.parents:raise ValueError('Invalid native file path')
+     dst.parent.mkdir(parents=True,exist_ok=True)
+     dst.write_bytes(z.read(name))
+    verify(key,work)
+    work.rename(folder)
+  return verify(key,folder)
  if not folder.is_dir():
   if not install:raise ValueError('Missing native module '+key+'. Run install.py first.')
   if not shutil.which('git'):raise ValueError('Install Git or specify WORKSHOP_'+key.upper()+'_ROOT')
@@ -53,13 +73,13 @@ def visual_card(look):
 def resolve_story(data):
  """Normalize old project IDs and bind the narrative before writing or speaking."""
  look=data.get('look')
- if not isinstance(look,str):raise ValueError('เลือกภาพ M1–M6 หรือรหัสเดิม 01–10')
+ if not isinstance(look,str):raise ValueError('เลือกภาพ M1–M7 หรือรหัสเดิม 01–11')
  look=look.strip().upper()
  look=CARDS.get(look,look)
- if look not in LOOKS:raise ValueError('เลือกภาพ M1–M6 หรือรหัสเดิม 01–10')
+ if look not in LOOKS:raise ValueError('เลือกภาพ M1–M7 หรือรหัสเดิม 01–11')
  style=data.get('story_style',visual_card(look))
  if not isinstance(style,str) or style.strip().upper() not in CARDS:
-  raise ValueError('เลือกวิธีเล่าเรื่อง M1–M6')
+  raise ValueError('เลือกวิธีเล่าเรื่อง M1–M7')
  style=style.strip().upper()
  methods=LOOKS[CARDS[style]]['methods']
  series=data.get('series',data.get('method')=='GS')
@@ -110,7 +130,7 @@ def select_project(folder,look=None,series=None,*,show=None,topic=None,direction
   if 'look' in old:prior=resolve_story(old)
   elif 'series' in old:prior['series']=old['series']
  if keep_story and (not prior.get('story_style') or story_style is not None):
-  raise ValueError('ต้องเลือกวิธีเล่าก่อน หรือระบุ --story-style M1 ถึง M6')
+  raise ValueError('ต้องเลือกวิธีเล่าก่อน หรือระบุ --story-style M1 ถึง M7')
  if story_style is None and (not look or keep_story):story_style=prior.get('story_style')
  selected=route(look or prior.get('look') or story_style,series=prior.get('series',False) if series is None else series,story_style=story_style)
  if ROOT==folder or ROOT in folder.parents:raise ValueError('Use a separate project folder')
@@ -155,6 +175,9 @@ def show_guides(selected,show):
  else:
   print('ใช้พรอมต์หลักเป็นฐาน ให้ AI ช่วยเรียบเรียงและเติมส่วนที่เปิดไว้ รักษาสิ่งที่ผู้เรียนระบุไว้ทุกข้อ')
  print('ข้อมูลโจทย์จากผู้เรียน',json.dumps(context,ensure_ascii=False))
+ # Apply only after the selected native writing guide. Never substitute a plot.
+ audio=ROOT/'references/voice-direction.md'
+ print('\n--- กำกับเสียงทุกคู่ภาพและบท ·',audio,'---\n',audio.read_text(encoding='utf8'))
 def checked_story(folder,data):
  # Check that this project opened the correct guides, not who authored the prose.
  selected=project_route(data)
